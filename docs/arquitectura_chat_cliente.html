@@ -85,29 +85,66 @@
   .filters{display:flex;flex-wrap:wrap;gap:7px}
   .chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-strong);background:#fff;color:#475569;border-radius:999px;padding:7px 11px;font:inherit;font-size:12px;font-weight:650;cursor:pointer;transition:all .15s}
   .chip i{width:9px;height:9px;border-radius:3px;background:var(--c,#94a3b8);display:inline-block}
+  .chip .chip-count{font-size:10px;font-weight:750;opacity:.62;margin-left:-1px}
   .chip:hover{border-color:#94a3b8;background:#f8fafc}
   .chip.active{background:var(--text);border-color:var(--text);color:#fff}
   .chip.active i{box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+  .chip.active .chip-count{opacity:.78}
   .search{position:relative;min-width:min(320px,100%);flex:1 1 260px;max-width:420px}
   .search input{width:100%;border:1px solid var(--line-strong);background:#fff;border-radius:10px;padding:9px 12px 9px 34px;font:inherit;font-size:13px;color:var(--text);box-shadow:var(--shadow-sm)}
   .search input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
   .search::before{content:"⌕";position:absolute;left:11px;top:50%;transform:translateY(-52%);font-size:18px;color:#94a3b8;pointer-events:none}
   .search-hint{font-size:11.5px;color:var(--muted);margin-top:4px;min-height:16px}
 
+  .quick-guide{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}
+  .qg-item{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;box-shadow:var(--shadow-sm)}
+  .qg-num{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-2);font-size:11px;font-weight:850;border:1px solid #99f6e4}
+  .qg-body strong{display:block;font-size:12.5px;color:var(--text);line-height:1.3}
+  .qg-body span{display:block;font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:2px}
+  @media (max-width:1100px){.quick-guide{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:600px){.quick-guide{grid-template-columns:1fr}}
+
+  .context-banner{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border:1px solid #99f6e4;background:var(--accent-soft);color:#115e59;border-radius:12px;padding:10px 13px;margin:0 0 12px;font-size:12.5px}
+  .context-banner[hidden]{display:none}
+  .context-banner strong{color:#0f172a}
+  .context-banner-actions{display:flex;flex-wrap:wrap;gap:7px}
+
+  .glossary{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+  .glossary summary{cursor:pointer;list-style:none;padding:14px 18px;font-size:14px;font-weight:750;color:var(--text);display:flex;align-items:center;gap:9px}
+  .glossary summary::-webkit-details-marker{display:none}
+  .glossary summary::before{content:"+";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line);font-size:14px;color:var(--accent-2);flex:0 0 auto}
+  .glossary[open] summary::before{content:"−"}
+  .glossary summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:12px}
+  .glossary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:0;padding:0 18px 18px;border-top:1px solid var(--line)}
+  .glossary-grid div{padding-top:10px}
+  .glossary-grid dt{font-weight:750;font-size:12.5px;color:#1e293b}
+  .glossary-grid dd{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+  @media (max-width:760px){.glossary-grid{grid-template-columns:1fr}}
+
   .workbench{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
   .workbench > *{min-width:0}
   @media (max-width:1300px){.workbench{grid-template-columns:minmax(0,1fr)}.panel{position:static;max-height:none}}
   @media (max-width:980px){#diagrama{min-width:960px}}
   .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
-  .diagram-card{padding:14px}
+  .diagram-card{padding:14px;scroll-margin-top:70px}
   .diagram-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;margin:2px 2px 10px}
   .diagram-title{font-size:14px;font-weight:750}
   .diagram-title span{display:block;font-size:11.5px;font-weight:500;color:var(--muted);margin-top:2px}
+  .diagram-head-right{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+  .zoom-controls{display:inline-flex;align-items:center;border:1px solid var(--line);background:#fff;border-radius:9px;overflow:hidden;box-shadow:var(--shadow-sm)}
+  .zoom-btn{appearance:none;border:0;background:#fff;color:#334155;padding:5px 9px;font:inherit;font-size:11.5px;font-weight:750;cursor:pointer;min-width:30px}
+  .zoom-btn:hover:not(:disabled){background:#f1f5f9;color:var(--text)}
+  .zoom-btn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .zoom-btn:disabled{opacity:.35;cursor:not-allowed}
+  .zoom-level{display:inline-grid;place-items:center;min-width:46px;padding:5px 2px;border-left:1px solid var(--line);border-right:1px solid var(--line);font-size:11px;font-weight:750;color:var(--muted);font-variant-numeric:tabular-nums}
   .diagram-wrap{background:linear-gradient(180deg,#fbfdff,#f8fafc);border:1px solid #e6edf5;border-radius:12px;padding:4px;overflow-x:auto;overflow-y:hidden}
-  #diagrama{display:block;width:100%;height:auto;min-height:420px;touch-action:manipulation}
-  .legend{display:flex;flex-wrap:wrap;gap:12px 16px;margin:10px 2px 0;font-size:11.5px;color:var(--muted)}
+  #diagrama{display:block;width:100%;height:auto;min-height:420px;margin:0 auto;touch-action:manipulation}
+  .legend{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:10px 2px 0;font-size:11.5px;color:var(--muted)}
   .legend span{display:inline-flex;align-items:center;gap:6px}
   .legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+  .legend .line{width:22px;height:0;border-radius:0;background:none;border-top:2px solid #94a3b8}
+  .legend .line.dashed{border-top-style:dashed}
+  .legend .legend-sep{width:1px;height:14px;background:var(--line)}
 
   /* ---------- SVG ---------- */
   .lane{fill:#fbfdff;stroke:#e2e8f0;stroke-width:1}
@@ -133,8 +170,10 @@
   @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
   /* ---------- Panel ---------- */
-  .panel{position:sticky;top:76px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;max-height:calc(100vh - 96px);overflow:auto}
+  .panel{position:sticky;top:76px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;max-height:calc(100vh - 96px);overflow:auto;scroll-margin-top:64px}
   .panel-head{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}
+  .panel-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:2px}
+  .panel-back{padding:4px 8px;font-size:11px}
   .panel h2{font-size:21px;line-height:1.2;letter-spacing:-.02em;margin:8px 0 4px}
   .panel-sub{margin:0;color:var(--muted);font-size:12.5px}
   .panel h3{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:20px 0 8px}
@@ -142,6 +181,15 @@
   .panel ul{margin:7px 0;padding-left:19px}
   .panel li{margin:5px 0;font-size:13px;color:#334155}
   .panel code{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:5px;padding:1px 5px;font-size:11.5px;color:#0f172a;word-break:break-word}
+  .connections{display:grid;gap:6px}
+  .conn-group-label{font-size:10.5px;font-weight:750;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;margin:8px 0 3px}
+  .conn-group-label:first-of-type{margin-top:2px}
+  .conn{display:flex;align-items:flex-start;gap:7px;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface-2);border-radius:9px;padding:7px 9px;font:inherit;font-size:12px;color:#334155;cursor:pointer;transition:border-color .15s,background .15s}
+  .conn:hover,.conn:focus-visible{border-color:var(--accent);background:var(--accent-soft);outline:none}
+  .conn:focus-visible{box-shadow:0 0 0 2px rgba(15,118,110,.2)}
+  .conn .arrow{color:var(--accent-2);font-weight:850;flex:0 0 auto;line-height:1.35}
+  .conn strong{font-weight:700;color:var(--text)}
+  .conn em{display:inline-block;font-style:normal;font-size:10.5px;color:var(--muted);margin-left:4px}
   .tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 9px;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--tag,var(--accent));background:var(--tag-bg,#ecfdf5);border:1px solid color-mix(in srgb,var(--tag,var(--accent)) 25%,#fff)}
   .kv{display:grid;grid-template-columns:118px minmax(0,1fr);gap:7px 10px;font-size:12.5px;margin:6px 0}
   .kv dt{color:var(--muted);font-weight:650}
@@ -176,6 +224,13 @@
   .tour-text{font-size:12.5px;color:var(--muted);max-width:700px;flex:1 1 380px}
   .tour-text strong{color:var(--text)}
   .tour-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+  .tour-progress{display:flex;flex-wrap:wrap;gap:5px;width:100%}
+  .tour-dot{appearance:none;border:0;padding:0;width:22px;height:8px;border-radius:999px;background:#dbe3ee;cursor:pointer;transition:background .15s,width .15s}
+  .tour-dot:hover{background:#94a3b8}
+  .tour-dot.done{background:#99f6e4}
+  .tour-dot.active{background:var(--accent);width:32px}
+  .tour-dot:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .flow-callout{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 
   /* ---------- Content cards / tables ---------- */
   .grid{display:grid;gap:14px}
@@ -234,12 +289,14 @@
 
   @media print{
     body{background:#fff}
-    .tabs,.toolbar,.tour,.hero .badges,.footer,.copy,.skip{display:none!important}
+    .tabs,.toolbar,.tour,.tour-progress,.zoom-controls,.context-banner,.panel-back,.hero .badges,.footer,.copy,.skip{display:none!important}
     .tab-panel{display:block!important}
     .workbench{grid-template-columns:1fr}
     .panel{position:static;max-height:none;box-shadow:none}
     .card,.panel,.content-card,.metric{box-shadow:none}
     .hero{padding:0 0 18px;border:0}
+    .quick-guide{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #diagrama{width:100%!important;min-width:0!important}
     .flow-step,.content-card,.table-wrap{break-inside:avoid}
     a{color:inherit;text-decoration:none}
   }
@@ -281,25 +338,52 @@
   <section class="tab-panel active" id="tab-arquitectura" role="tabpanel" aria-labelledby="tabbtn-arquitectura">
     <div class="section-head">
       <h2>Mapa de la arquitectura</h2>
-      <p>Haz clic en un nodo para ver qué hace, dónde vive y cómo se opera. Pasa el cursor para resaltar sus conexiones. Usa los filtros por capa o el buscador para encontrar una pieza.</p>
+      <p>Empieza por la guía rápida y luego explora el mapa: haz clic en un nodo para ver qué hace, sus conexiones y cómo se opera. Usa los botones <code>+</code> / <code>−</code> para acercar, las capas para filtrar, el buscador o el recorrido guiado para seguir una pregunta.</p>
+    </div>
+
+    <div class="quick-guide" aria-label="El chat explicado en cuatro pasos">
+      <div class="qg-item">
+        <span class="qg-num">1</span>
+        <div class="qg-body"><strong>El usuario pregunta</strong><span>El dashboard envía la pregunta con su token de Django.</span></div>
+      </div>
+      <div class="qg-item">
+        <span class="qg-num">2</span>
+        <div class="qg-body"><strong>Entra a FastAPI</strong><span>ALB → nginx → <code>api_cliente.py</code>; valida sesión, cuota y empresa.</span></div>
+      </div>
+      <div class="qg-item">
+        <span class="qg-num">3</span>
+        <div class="qg-body"><strong>El agente consulta</strong><span>OpenRouter elige herramientas; SQL de solo lectura como <code>ia_reader</code>.</span></div>
+      </div>
+      <div class="qg-item">
+        <span class="qg-num">4</span>
+        <div class="qg-body"><strong>Vuelve la respuesta</strong><span>Markdown y gráficos al dashboard; la pregunta queda auditada en SQLite.</span></div>
+      </div>
     </div>
 
     <div class="toolbar">
       <div class="filters" role="group" aria-label="Filtrar por capa">
-        <button class="chip active" type="button" data-layer="todos">Todos</button>
-        <button class="chip active" type="button" data-layer="cliente"><i style="background:var(--layer-cliente)"></i>Cliente</button>
-        <button class="chip active" type="button" data-layer="borde"><i style="background:var(--layer-borde)"></i>Borde / red</button>
-        <button class="chip active" type="button" data-layer="servicio"><i style="background:var(--layer-servicio)"></i>Servicio</button>
-        <button class="chip active" type="button" data-layer="datos"><i style="background:var(--layer-datos)"></i>Datos</button>
-        <button class="chip active" type="button" data-layer="externo"><i style="background:var(--layer-externo)"></i>Externo</button>
-        <button class="chip active" type="button" data-layer="plataforma"><i style="background:var(--layer-plataforma)"></i>Plataforma</button>
+        <button class="chip active" type="button" data-layer="todos" aria-pressed="true">Todos<span class="chip-count" data-count="todos"></span></button>
+        <button class="chip" type="button" data-layer="cliente" aria-pressed="false"><i style="background:var(--layer-cliente)"></i>Cliente<span class="chip-count" data-count="cliente"></span></button>
+        <button class="chip" type="button" data-layer="borde" aria-pressed="false"><i style="background:var(--layer-borde)"></i>Borde / red<span class="chip-count" data-count="borde"></span></button>
+        <button class="chip" type="button" data-layer="servicio" aria-pressed="false"><i style="background:var(--layer-servicio)"></i>Servicio<span class="chip-count" data-count="servicio"></span></button>
+        <button class="chip" type="button" data-layer="datos" aria-pressed="false"><i style="background:var(--layer-datos)"></i>Datos<span class="chip-count" data-count="datos"></span></button>
+        <button class="chip" type="button" data-layer="externo" aria-pressed="false"><i style="background:var(--layer-externo)"></i>Externo<span class="chip-count" data-count="externo"></span></button>
+        <button class="chip" type="button" data-layer="plataforma" aria-pressed="false"><i style="background:var(--layer-plataforma)"></i>Plataforma<span class="chip-count" data-count="plataforma"></span></button>
       </div>
       <label class="search">
         <span class="sr-only">Buscar nodo, archivo o tecnología</span>
-        <input id="buscar" type="search" placeholder="Buscar nodo, archivo o tecnología…" autocomplete="off">
+        <input id="buscar" type="search" placeholder="Buscar nodo, archivo o tecnología…" autocomplete="off" aria-describedby="searchHint" title="Atajo: presiona / para buscar">
       </label>
     </div>
     <div class="search-hint" id="searchHint" aria-live="polite"></div>
+
+    <div class="context-banner" id="flowContext" hidden>
+      <span id="flowContextText"></span>
+      <div class="context-banner-actions">
+        <button class="btn small" id="flowContextTour" type="button">Recorrer todos los pasos</button>
+        <button class="btn small primary" id="flowContextBack" type="button">Volver al flujo</button>
+      </div>
+    </div>
 
     <div class="workbench">
       <div class="diagram-card card">
@@ -307,7 +391,15 @@
           <div class="diagram-title">Flujo completo, de extremo a extremo
             <span>Navegador → ALB → nginx → FastAPI → agente → PostgreSQL → respuesta</span>
           </div>
-          <span class="pill">Clic en un nodo</span>
+          <div class="diagram-head-right">
+            <span class="pill">Clic en un nodo</span>
+            <div class="zoom-controls" role="group" aria-label="Zoom del diagrama">
+              <button class="zoom-btn" id="zoomOut" type="button" aria-label="Alejar diagrama" title="Alejar">−</button>
+              <span class="zoom-level" id="zoomLevel" aria-live="polite">100%</span>
+              <button class="zoom-btn" id="zoomIn" type="button" aria-label="Acercar diagrama" title="Acercar">+</button>
+              <button class="zoom-btn" id="zoomReset" type="button" title="Volver al tamaño ajustado">Ajustar</button>
+            </div>
+          </div>
         </div>
         <div class="diagram-wrap">
           <svg id="diagrama" viewBox="0 0 1240 770" role="img" aria-label="Diagrama interactivo de la arquitectura del asistente IA para clientes">
@@ -330,22 +422,27 @@
             <g id="nodes"></g>
           </svg>
         </div>
-        <div class="legend" aria-label="Leyenda de capas">
+        <div class="legend" aria-label="Leyenda del diagrama">
           <span><i style="background:var(--layer-cliente)"></i>Cliente</span>
           <span><i style="background:var(--layer-borde)"></i>Borde / red</span>
           <span><i style="background:var(--layer-servicio)"></i>Servicio</span>
           <span><i style="background:var(--layer-datos)"></i>Datos</span>
           <span><i style="background:var(--layer-externo)"></i>Externo</span>
           <span><i style="background:var(--layer-plataforma)"></i>Plataforma</span>
+          <span class="legend-sep" aria-hidden="true"></span>
+          <span><i class="line"></i>Petición principal</span>
+          <span><i class="line dashed"></i>Apoyo / auditoría</span>
         </div>
         <div class="tour" id="tour">
           <div class="tour-text" id="tourText"><strong>Recorrido guiado:</strong> sigue una pregunta desde el navegador hasta PostgreSQL y vuelta.</div>
           <div class="tour-actions">
-            <button class="btn ghost" id="tourPrev" type="button">Anterior</button>
+            <button class="btn ghost" id="tourPrev" type="button" disabled>Anterior</button>
             <button class="btn primary" id="tourPlay" type="button">Iniciar recorrido</button>
-            <button class="btn ghost" id="tourNext" type="button">Siguiente</button>
+            <button class="btn ghost" id="tourNext" type="button" disabled>Siguiente</button>
+            <button class="btn ghost" id="tourExit" type="button" hidden>Salir</button>
             <span class="pill" id="tourStep">— / 10</span>
           </div>
+          <div class="tour-progress" id="tourProgress" role="group" aria-label="Ir a un paso del recorrido"></div>
         </div>
       </div>
 
@@ -353,7 +450,7 @@
         <div class="panel-head">
           <span class="tag">Resumen</span>
           <h2>Asistente IA para clientes</h2>
-          <p class="panel-sub">Haz clic en un nodo del diagrama.</p>
+          <p class="panel-sub">Haz clic en un nodo del diagrama o en una de sus conexiones para navegar.</p>
         </div>
         <p>Servicio FastAPI independiente de Django que responde preguntas en lenguaje natural sobre el consumo eléctrico de la empresa del usuario. Usa el mismo token del dashboard, consulta PostgreSQL como <code>ia_reader</code> y devuelve texto Markdown y gráficos.</p>
         <div class="mini-stats">
@@ -365,8 +462,9 @@
         <h3>Cómo leer el diagrama</h3>
         <ul>
           <li>Los colores indican la capa: cliente, borde, servicio, datos, externo o plataforma.</li>
-          <li>Las flechas muestran el sentido de la petición; las líneas discontinuas son llamadas de apoyo o asíncronas.</li>
-          <li>El panel de la derecha cambia según el nodo seleccionado.</li>
+          <li>Las flechas muestran el sentido de la petición; las líneas discontinuas son llamadas de apoyo o auditoría.</li>
+          <li>Al seleccionar un nodo verás qué hace, sus conexiones (clicables), configuración, archivos, comandos y límites.</li>
+          <li>Haz clic en el fondo del diagrama o en «← Resumen» para volver aquí. Usa <code>+</code> / <code>−</code> / <code>Ajustar</code> para el zoom.</li>
         </ul>
         <h3>Estado actual</h3>
         <dl class="kv">
@@ -379,6 +477,24 @@
         <p class="panel-foot">Documento interno · sin secretos</p>
       </aside>
     </div>
+
+    <details class="glossary">
+      <summary>Glosario rápido de términos</summary>
+      <dl class="glossary-grid">
+        <div><dt>ALB</dt><dd>Balanceador de carga de AWS. Recibe HTTPS y lo reenvía a nginx dentro de la VPC.</dd></div>
+        <div><dt>nginx</dt><dd>Proxy inverso de la EC2. Manda <code>/api/cliente/</code> a FastAPI y el resto a Django.</dd></div>
+        <div><dt>FastAPI / uvicorn</dt><dd>Servicio <code>api_cliente.py</code> y servidor que lo ejecuta en el puerto interno 8010.</dd></div>
+        <div><dt>Worker</dt><dd>Proceso que atiende peticiones. Aquí hay uno solo; por eso sesiones y cuota viven en memoria.</dd></div>
+        <div><dt>Token de Django</dt><dd>Credencial del usuario en el dashboard. Se envía como <code>Authorization: Token &lt;token&gt;</code>.</dd></div>
+        <div><dt><code>ia_reader</code></dt><dd>Rol de PostgreSQL de solo lectura que solo puede consultar las vistas del esquema <code>ia</code>.</dd></div>
+        <div><dt><code>SET LOCAL</code></dt><dd>Fija los ids de empresa solo durante la transacción actual; sin él, las vistas no devuelven filas.</dd></div>
+        <div><dt>Tool call</dt><dd>Llamada que hace el modelo a una herramienta (<code>run_query</code>, <code>render_chart</code>, etc.).</dd></div>
+        <div><dt><code>charts[]</code></dt><dd>Lista de gráficos normalizados que el backend devuelve para que el frontend los dibuje.</dd></div>
+        <div><dt><code>billingcycle</code></dt><dd>Tabla de ciclos de facturación con consumo y monto mensual; evita escanear <code>readings_reading</code>.</dd></div>
+        <div><dt>Auditoría SQLite</dt><dd>Archivo local <code>cliente_chat.sqlite</code> con el detalle interno de cada pregunta.</dd></div>
+        <div><dt>Fallback</dt><dd>Respuesta de respaldo con la última consulta útil si el modelo no cierra a tiempo.</dd></div>
+      </dl>
+    </details>
   </section>
 
   <section class="tab-panel" id="tab-flujo" role="tabpanel" aria-labelledby="tabbtn-flujo">
@@ -386,8 +502,9 @@
       <h2>Flujo de una pregunta</h2>
       <p>Diez pasos desde el login hasta la respuesta. Cada paso puede resaltarse en el diagrama para ver qué piezas intervienen.</p>
     </div>
-    <div class="callout info">
-      <strong>Idea clave:</strong> el navegador nunca habla directo con PostgreSQL ni con OpenRouter. Todo pasa por el ALB, nginx y el servicio FastAPI; la base solo se consulta como <code>ia_reader</code> y con la empresa fijada en la transacción.
+    <div class="callout info flow-callout">
+      <div><strong>Idea clave:</strong> el navegador nunca habla directo con PostgreSQL ni con OpenRouter. Todo pasa por el ALB, nginx y el servicio FastAPI; la base solo se consulta como <code>ia_reader</code> y con la empresa fijada en la transacción.</div>
+      <button class="btn small primary" id="flowTourStart" type="button">Ver recorrido en el diagrama</button>
     </div>
     <div class="flow" id="flujo"></div>
   </section>
@@ -1469,16 +1586,22 @@ Content-Type: application/json
   const state = {
     selected: null,
     hovered: null,
-    layers: new Set(Object.keys(LAYERS)),
+    layer: 'todos',
     search: '',
+    matches: new Set(),
+    matchIndex: -1,
     highlight: new Set(),
     tourActive: false,
+    tourPlaying: false,
     tourIndex: -1,
-    tourTimer: null
+    tourTimer: null,
+    zoom: 1
   };
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const TAB_NAMES = $$('.tab').map(tab => tab.dataset.tab);
+  let summaryHtml = '';
 
   function esc(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({
@@ -1532,6 +1655,23 @@ Content-Type: application/json
     }).join('');
   }
 
+  function renderConnections(id) {
+    const outgoing = EDGES.filter(edge => edge.from === id);
+    const incoming = EDGES.filter(edge => edge.to === id);
+    if (!outgoing.length && !incoming.length) return '';
+    const makeButton = (edge, otherId, arrow) => {
+      const other = NODES[otherId];
+      const label = edge.label ? `<em>${esc(edge.label)}</em>` : '';
+      return `<button class="conn" type="button" data-goto-node="${escAttr(otherId)}" aria-label="Ir a ${escAttr(other.title)}${edge.label ? ` (${escAttr(edge.label)})` : ''}">
+        <span class="arrow" aria-hidden="true">${arrow}</span>
+        <span><strong>${esc(other.title)}</strong>${label}</span>
+      </button>`;
+    };
+    return `<h3>Conexiones</h3>
+      ${outgoing.length ? `<div class="conn-group-label">Sale hacia</div><div class="connections">${outgoing.map(edge => makeButton(edge, edge.to, '→')).join('')}</div>` : ''}
+      ${incoming.length ? `<div class="conn-group-label">Entra desde</div><div class="connections">${incoming.map(edge => makeButton(edge, edge.from, '←')).join('')}</div>` : ''}`;
+  }
+
   function renderPanel(id) {
     const node = NODES[id];
     if (!node) return;
@@ -1540,11 +1680,15 @@ Content-Type: application/json
     const subtitle = (node.subLines || []).join(' · ');
     panel.innerHTML = `
       <div class="panel-head">
-        <span class="tag" style="--tag:${layer.color};--tag-bg:${layer.bg}">${esc(layer.name)}</span>
+        <div class="panel-top">
+          <button class="btn small ghost panel-back" type="button" data-panel-back>← Resumen</button>
+          <span class="tag" style="--tag:${layer.color};--tag-bg:${layer.bg}">${esc(layer.name)}</span>
+        </div>
         <h2>${esc(node.title)}</h2>
         <p class="panel-sub">${esc(subtitle)}</p>
       </div>
       <p>${fmt(node.summary)}</p>
+      ${renderConnections(id)}
       ${node.details && node.details.length ? `<h3>Qué hace</h3><ul>${node.details.map(item => `<li>${fmt(item)}</li>`).join('')}</ul>` : ''}
       ${node.config && node.config.length ? `<h3>Configuración</h3><dl class="kv">${node.config.map(([key, value]) => `<dt>${esc(key)}</dt><dd>${fmt(value)}</dd>`).join('')}</dl>` : ''}
       ${node.files && node.files.length ? `<h3>Archivos / rutas</h3><ul class="files">${node.files.map(file => `<li><code>${esc(file)}</code></li>`).join('')}</ul>` : ''}
@@ -1552,6 +1696,34 @@ Content-Type: application/json
       ${node.limits && node.limits.length ? `<h3>Límites y fallos</h3><ul class="limits">${node.limits.map(item => `<li>${fmt(item)}</li>`).join('')}</ul>` : ''}
       <p class="panel-foot">Nodo ${esc(id)} · capa ${esc(layer.name.toLowerCase())}</p>
     `;
+    panel.scrollTop = 0;
+  }
+
+  function renderSummary() {
+    const panel = $('#panel');
+    panel.innerHTML = summaryHtml;
+    panel.scrollTop = 0;
+  }
+
+  function ensureNodeVisible(id) {
+    const nodeEl = $(`.node[data-node="${id}"]`);
+    if (!nodeEl || !nodeEl.classList.contains('dim')) return;
+    state.layer = 'todos';
+    state.search = '';
+    state.matchIndex = -1;
+    const input = $('#buscar');
+    if (input) input.value = '';
+    syncLayerChips();
+    applyVisibility();
+  }
+
+  function clearSelection() {
+    if (state.tourActive) stopTour();
+    state.selected = null;
+    state.highlight.clear();
+    hideFlowContext();
+    renderSummary();
+    updateHighlights();
   }
 
   function selectNode(id, closeTour = true) {
@@ -1559,7 +1731,9 @@ Content-Type: application/json
     if (closeTour) {
       if (state.tourActive) stopTour();
       state.highlight.clear();
+      hideFlowContext();
     }
+    ensureNodeVisible(id);
     state.selected = id;
     renderPanel(id);
     updateHighlights();
@@ -1589,9 +1763,11 @@ Content-Type: application/json
     const tourNodes = currentTourNodes();
     $$('.node', $('#diagrama')).forEach(node => {
       const id = node.dataset.node;
-      node.classList.toggle('selected', id === state.selected);
+      const selected = id === state.selected;
+      node.classList.toggle('selected', selected);
       node.classList.toggle('related', !!focus && connected.has(id) && id !== focus);
       node.classList.toggle('tour', tourNodes.has(id));
+      node.setAttribute('aria-pressed', selected ? 'true' : 'false');
     });
     $$('.edge', $('#diagrama')).forEach(edge => {
       const from = edge.dataset.from;
@@ -1617,34 +1793,108 @@ Content-Type: application/json
         if (haystack.includes(query)) matches.add(id);
       });
     }
+    state.matches = matches;
     $$('.node', $('#diagrama')).forEach(node => {
       const id = node.dataset.node;
       const layer = NODES[id].layer;
-      const layerVisible = state.layers.has(layer);
+      const layerVisible = searchActive || state.layer === 'todos' || layer === state.layer;
       const searchVisible = !searchActive || matches.has(id);
       node.classList.toggle('dim', !layerVisible || !searchVisible);
       node.classList.toggle('match', searchActive && matches.has(id));
     });
     $$('.edge', $('#diagrama')).forEach(edge => {
-      const from = NODES[edge.dataset.from];
-      const to = NODES[edge.dataset.to];
-      const layerVisible = state.layers.has(from.layer) || state.layers.has(to.layer);
-      const searchVisible = !searchActive || matches.has(edge.dataset.from) || matches.has(edge.dataset.to);
-      edge.classList.toggle('dim', !layerVisible || !searchVisible);
+      const fromId = edge.dataset.from;
+      const toId = edge.dataset.to;
+      const from = NODES[fromId];
+      const to = NODES[toId];
+      const edgeVisible = searchActive
+        ? matches.has(fromId) || matches.has(toId)
+        : state.layer === 'todos' || from.layer === state.layer || to.layer === state.layer;
+      edge.classList.toggle('dim', !edgeVisible);
     });
     const hint = $('#searchHint');
     if (searchActive) {
-      hint.textContent = matches.size === 1 ? '1 nodo coincide.' : `${matches.size} nodos coinciden.`;
+      if (matches.size === 0) {
+        hint.textContent = 'Sin coincidencias. Prueba con “nginx”, “token” o “SQL”.';
+      } else if (matches.size === 1) {
+        hint.textContent = '1 nodo coincide. Pulsa Enter para seleccionarlo.';
+      } else {
+        const suffix = state.layer !== 'todos' ? ' (buscando en todas las capas)' : '';
+        hint.textContent = `${matches.size} nodos coinciden. Pulsa Enter para recorrerlos${suffix}.`;
+      }
     } else {
       hint.textContent = '';
     }
+  }
+
+  function revealPanelOnMobile() {
+    if (!window.matchMedia('(max-width: 1300px)').matches) return;
+    requestAnimationFrame(() => {
+      $('#panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  const ZOOM_MIN = 0.85;
+  const ZOOM_MAX = 1.75;
+  const ZOOM_STEP = 0.15;
+
+  function applyZoom(preserveCenter = false) {
+    const wrap = $('.diagram-wrap');
+    const svg = $('#diagrama');
+    if (!wrap || !svg || wrap.clientWidth === 0) return;
+    const oldWidth = svg.getBoundingClientRect().width || 1;
+    const hasScroll = wrap.scrollWidth > wrap.clientWidth + 1;
+    const centerRatio = hasScroll ? (wrap.scrollLeft + wrap.clientWidth / 2) / oldWidth : null;
+    const fitWidth = Math.max(320, wrap.clientWidth - 8);
+    const baseWidth = window.matchMedia('(max-width: 980px)').matches ? Math.max(fitWidth, 960) : fitWidth;
+    svg.style.width = `${Math.round(baseWidth * state.zoom)}px`;
+    svg.style.minWidth = '0';
+    const level = $('#zoomLevel');
+    if (level) level.textContent = `${Math.round(state.zoom * 100)}%`;
+    const out = $('#zoomOut');
+    const inn = $('#zoomIn');
+    const reset = $('#zoomReset');
+    if (out) out.disabled = state.zoom <= ZOOM_MIN + 0.001;
+    if (inn) inn.disabled = state.zoom >= ZOOM_MAX - 0.001;
+    if (reset) reset.disabled = Math.abs(state.zoom - 1) < 0.001;
+    if (preserveCenter && centerRatio != null && wrap.scrollWidth > wrap.clientWidth) {
+      const newWidth = svg.getBoundingClientRect().width || oldWidth;
+      wrap.scrollLeft = Math.max(0, centerRatio * newWidth - wrap.clientWidth / 2);
+    }
+  }
+
+  function setZoom(value, preserveCenter = true) {
+    const rounded = Math.round(value * 100) / 100;
+    state.zoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, rounded));
+    applyZoom(preserveCenter);
+  }
+
+  function initZoom() {
+    $('#zoomIn').addEventListener('click', () => setZoom(state.zoom + ZOOM_STEP));
+    $('#zoomOut').addEventListener('click', () => setZoom(state.zoom - ZOOM_STEP));
+    $('#zoomReset').addEventListener('click', () => setZoom(1));
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        const active = $('.tab-panel.active');
+        if (active && active.id === 'tab-arquitectura') applyZoom(false);
+      }, 120);
+    });
   }
 
   function initDiagramEvents() {
     const svg = $('#diagrama');
     svg.addEventListener('click', event => {
       const node = event.target.closest('.node');
-      if (node) selectNode(node.dataset.node, true);
+      if (node) {
+        selectNode(node.dataset.node, true);
+        revealPanelOnMobile();
+        return;
+      }
+      if (!event.target.closest('.edge') && (state.selected || state.tourActive || state.highlight.size)) {
+        clearSelection();
+      }
     });
     svg.addEventListener('keydown', event => {
       if (event.key !== 'Enter' && event.key !== ' ') return;
@@ -1652,6 +1902,7 @@ Content-Type: application/json
       if (!node) return;
       event.preventDefault();
       selectNode(node.dataset.node, true);
+      revealPanelOnMobile();
     });
     svg.addEventListener('mouseover', event => {
       const node = event.target.closest('.node');
@@ -1680,52 +1931,105 @@ Content-Type: application/json
     });
   }
 
-  function initFilters() {
+  function syncLayerChips() {
     $$('.chip').forEach(chip => {
+      const layer = chip.dataset.layer;
+      const active = layer === 'todos' ? state.layer === 'todos' : state.layer === layer;
+      chip.classList.toggle('active', active);
+      chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  function initFilters() {
+    const counts = { todos: Object.keys(NODES).length };
+    Object.keys(LAYERS).forEach(layer => {
+      counts[layer] = Object.values(NODES).filter(node => node.layer === layer).length;
+    });
+    $$('.chip').forEach(chip => {
+      const layer = chip.dataset.layer;
+      const count = $(`[data-count="${layer}"]`, chip);
+      if (count) count.textContent = counts[layer] || 0;
       chip.addEventListener('click', () => {
-        const layer = chip.dataset.layer;
-        if (layer === 'todos') {
-          state.layers = new Set(Object.keys(LAYERS));
-        } else {
-          if (state.layers.has(layer)) state.layers.delete(layer);
-          else state.layers.add(layer);
-          if (state.layers.size === 0) state.layers.add(layer);
+        if (layer === 'todos' || state.layer === layer) state.layer = 'todos';
+        else state.layer = layer;
+        if (state.search) {
+          state.search = '';
+          state.matchIndex = -1;
+          const input = $('#buscar');
+          if (input) input.value = '';
         }
-        $$('.chip').forEach(item => {
-          if (item.dataset.layer === 'todos') {
-            item.classList.toggle('active', state.layers.size === Object.keys(LAYERS).length);
-          } else {
-            item.classList.toggle('active', state.layers.has(item.dataset.layer));
-          }
-        });
+        syncLayerChips();
         applyVisibility();
       });
     });
+    syncLayerChips();
   }
 
   function initSearch() {
     const input = $('#buscar');
     input.addEventListener('input', event => {
       state.search = event.target.value.trim().toLowerCase();
+      state.matchIndex = -1;
       applyVisibility();
     });
     input.addEventListener('keydown', event => {
-      if (event.key !== 'Escape') return;
-      input.value = '';
-      state.search = '';
-      applyVisibility();
+      if (event.key === 'Escape') {
+        event.stopPropagation();
+        input.value = '';
+        state.search = '';
+        state.matchIndex = -1;
+        applyVisibility();
+        return;
+      }
+      if (event.key !== 'Enter' || !state.search) return;
+      const ids = Object.keys(NODES).filter(id => state.matches.has(id));
+      if (!ids.length) return;
+      event.preventDefault();
+      state.matchIndex = (state.matchIndex + 1) % ids.length;
+      selectNode(ids[state.matchIndex], true);
     });
   }
 
-  function showTab(name, scroll = false) {
+  function showFlowContext(index) {
+    const step = FLOW[index];
+    const banner = $('#flowContext');
+    if (!step || !banner) return;
+    $('#flowContextText').innerHTML = `<strong>Paso ${index + 1} de ${FLOW.length} · ${esc(step.title)}</strong> — nodos resaltados en el diagrama. Haz clic en ellos para ver su detalle.`;
+    banner.hidden = false;
+  }
+
+  function hideFlowContext() {
+    const banner = $('#flowContext');
+    if (banner) banner.hidden = true;
+  }
+
+  function scrollToDiagram() {
+    setTimeout(() => {
+      const card = $('.diagram-card');
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+  }
+
+  function showTab(name, scroll = false, updateHash = true) {
+    if (!TAB_NAMES.includes(name)) name = 'arquitectura';
+    if (name !== 'arquitectura' && state.tourActive) stopTour();
     $$('.tab').forEach(tab => {
       const active = tab.dataset.tab === name;
       tab.classList.toggle('active', active);
       tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      tab.setAttribute('tabindex', active ? '0' : '-1');
     });
     $$('.tab-panel').forEach(panel => {
       panel.classList.toggle('active', panel.id === `tab-${name}`);
     });
+    if (updateHash) {
+      try {
+        history.replaceState(null, '', `#${name}`);
+      } catch (error) {
+        /* file:// u otros entornos sin History API */
+      }
+    }
+    if (name === 'arquitectura') applyZoom(false);
     if (scroll) {
       const tabsEl = $('.tabs');
       const mainEl = $('#contenido');
@@ -1740,14 +2044,45 @@ Content-Type: application/json
     });
     const tablist = $('.tabs-inner');
     tablist.addEventListener('keydown', event => {
-      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
       const tabs = $$('.tab', tablist);
       const index = tabs.indexOf(document.activeElement);
       if (index < 0) return;
+      let nextIndex = null;
+      if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') nextIndex = 0;
+      else if (event.key === 'End') nextIndex = tabs.length - 1;
+      if (nextIndex == null) return;
       event.preventDefault();
-      const next = tabs[(index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+      const next = tabs[nextIndex];
       next.focus();
-      next.click();
+      showTab(next.dataset.tab, true);
+    });
+    const initial = location.hash.replace('#', '').toLowerCase();
+    showTab(TAB_NAMES.includes(initial) ? initial : 'arquitectura', false, false);
+    window.addEventListener('hashchange', () => {
+      const name = location.hash.replace('#', '').toLowerCase();
+      if (TAB_NAMES.includes(name)) showTab(name, true, false);
+    });
+  }
+
+  function initFlowActions() {
+    $('#flowContextBack').addEventListener('click', () => {
+      hideFlowContext();
+      state.highlight.clear();
+      updateHighlights();
+      showTab('flujo', true);
+    });
+    $('#flowContextTour').addEventListener('click', () => {
+      hideFlowContext();
+      showTab('arquitectura', false);
+      startTour(0);
+      scrollToDiagram();
+    });
+    $('#flowTourStart').addEventListener('click', () => {
+      showTab('arquitectura', false);
+      startTour(0);
+      scrollToDiagram();
     });
   }
 
@@ -1764,91 +2099,190 @@ Content-Type: application/json
           <p>${fmt(step.desc)}</p>
           <ul>${step.points.map(point => `<li>${fmt(point)}</li>`).join('')}</ul>
           <div class="flow-actions">
-            <button class="btn small" type="button" data-flow-nodes="${escAttr(step.nodes.join(','))}">Ver en el diagrama</button>
+            <button class="btn small" type="button" data-flow-nodes="${escAttr(step.nodes.join(','))}" data-flow-step="${index}">Ver paso ${index + 1} en el diagrama</button>
           </div>
         </div>
       </article>
     `).join('');
     $$('[data-flow-nodes]', wrap).forEach(button => {
       button.addEventListener('click', () => {
-        const nodes = button.dataset.flowNodes.split(',');
+        const index = Number(button.dataset.flowStep);
+        const step = FLOW[index];
+        if (!step) return;
+        if (state.tourActive) stopTour();
         showTab('arquitectura', false);
-        selectNode(nodes[0], true);
-        highlightTourNodes(nodes);
-        setTimeout(() => {
-          $('#diagrama').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }, 80);
+        selectNode(step.nodes[0], true);
+        highlightTourNodes(step.nodes);
+        showFlowContext(index);
+        scrollToDiagram();
       });
     });
   }
 
-  function startTour() {
-    if (state.tourTimer) clearInterval(state.tourTimer);
-    state.tourActive = true;
-    state.tourIndex = 0;
-    state.highlight.clear();
-    renderTour();
-    state.tourTimer = setInterval(() => {
-      if (!state.tourActive) return;
-      if (state.tourIndex >= FLOW.length - 1) {
-        stopTour();
-        return;
-      }
-      state.tourIndex += 1;
-      renderTour();
-    }, 5200);
-  }
-
-  function stopTour() {
-    state.tourActive = false;
+  function clearTourTimer() {
     if (state.tourTimer) {
       clearInterval(state.tourTimer);
       state.tourTimer = null;
     }
+  }
+
+  function scheduleTour() {
+    clearTourTimer();
+    state.tourTimer = setInterval(() => {
+      if (!state.tourActive || !state.tourPlaying) return;
+      if (state.tourIndex >= FLOW.length - 1) {
+        pauseTour();
+        return;
+      }
+      state.tourIndex += 1;
+      if (state.tourIndex >= FLOW.length - 1) {
+        state.tourPlaying = false;
+        clearTourTimer();
+      }
+      renderTour();
+    }, 7500);
+  }
+
+  function startTour(index = 0) {
+    const safeIndex = Math.max(0, Math.min(FLOW.length - 1, index));
+    state.tourActive = true;
+    state.tourPlaying = safeIndex < FLOW.length - 1;
+    state.tourIndex = safeIndex;
+    state.highlight.clear();
+    hideFlowContext();
+    renderTour();
+    if (state.tourPlaying) scheduleTour();
+    else clearTourTimer();
+  }
+
+  function pauseTour() {
+    if (!state.tourActive) return;
+    state.tourPlaying = false;
+    clearTourTimer();
+    renderTour();
+  }
+
+  function resumeTour() {
+    if (!state.tourActive) return;
+    if (state.tourIndex >= FLOW.length - 1) {
+      startTour(0);
+      return;
+    }
+    state.tourPlaying = true;
+    renderTour();
+    scheduleTour();
+  }
+
+  function stopTour() {
+    state.tourActive = false;
+    state.tourPlaying = false;
+    clearTourTimer();
     $('#tourPlay').textContent = 'Iniciar recorrido';
-    $('#tourPrev').disabled = false;
-    $('#tourNext').disabled = false;
+    $('#tourPrev').disabled = true;
+    $('#tourNext').disabled = true;
+    $('#tourExit').hidden = true;
+    $('#tourStep').textContent = `— / ${FLOW.length}`;
+    $('#tourText').innerHTML = '<strong>Recorrido guiado:</strong> sigue una pregunta desde el navegador hasta PostgreSQL y vuelta.';
+    updateTourDots();
     updateHighlights();
+  }
+
+  function updateTourDots() {
+    $$('.tour-dot', $('#tourProgress')).forEach((dot, index) => {
+      const active = state.tourActive && index === state.tourIndex;
+      dot.classList.toggle('active', active);
+      dot.classList.toggle('done', state.tourActive && index < state.tourIndex);
+      if (active) dot.setAttribute('aria-current', 'step');
+      else dot.removeAttribute('aria-current');
+    });
+  }
+
+  function goToTourStep(index) {
+    if (!state.tourActive) {
+      startTour(index);
+      return;
+    }
+    state.tourIndex = Math.max(0, Math.min(FLOW.length - 1, index));
+    if (state.tourIndex >= FLOW.length - 1) {
+      state.tourPlaying = false;
+      clearTourTimer();
+    }
+    renderTour();
+    if (state.tourPlaying) scheduleTour();
   }
 
   function renderTour() {
     const step = FLOW[state.tourIndex];
     if (!step) return;
+    const atEnd = state.tourIndex === FLOW.length - 1;
     $('#tourText').innerHTML = `<strong>Paso ${state.tourIndex + 1} de ${FLOW.length} · ${esc(step.title)}</strong> — ${fmt(step.desc)}`;
     $('#tourStep').textContent = `${state.tourIndex + 1} / ${FLOW.length}`;
-    $('#tourPlay').textContent = 'Pausar';
+    $('#tourPlay').textContent = state.tourPlaying ? 'Pausar' : (atEnd ? 'Reiniciar' : 'Reanudar');
     $('#tourPrev').disabled = state.tourIndex === 0;
-    $('#tourNext').disabled = state.tourIndex === FLOW.length - 1;
+    $('#tourNext').disabled = atEnd;
+    $('#tourExit').hidden = false;
     selectNode(step.nodes[0], false);
     state.highlight.clear();
     updateHighlights();
+    updateTourDots();
   }
 
   function initTour() {
+    const progress = $('#tourProgress');
+    progress.innerHTML = FLOW.map((step, index) => `<button class="tour-dot" type="button" data-tour-step="${index}" aria-label="Paso ${index + 1}: ${escAttr(step.title)}" title="${index + 1}. ${escAttr(step.title)}"></button>`).join('');
+    progress.addEventListener('click', event => {
+      const dot = event.target.closest('.tour-dot');
+      if (!dot) return;
+      goToTourStep(Number(dot.dataset.tourStep));
+    });
     $('#tourPlay').addEventListener('click', () => {
-      if (state.tourActive) stopTour();
-      else startTour();
+      if (!state.tourActive) startTour(0);
+      else if (state.tourPlaying) pauseTour();
+      else if (state.tourIndex >= FLOW.length - 1) startTour(0);
+      else resumeTour();
     });
-    $('#tourPrev').addEventListener('click', () => {
-      if (!state.tourActive) {
-        startTour();
+    $('#tourPrev').addEventListener('click', () => goToTourStep(state.tourIndex - 1));
+    $('#tourNext').addEventListener('click', () => goToTourStep(state.tourIndex + 1));
+    $('#tourExit').addEventListener('click', () => stopTour());
+    updateTourDots();
+  }
+
+  function initPanelEvents() {
+    $('#panel').addEventListener('click', event => {
+      if (event.target.closest('[data-panel-back]')) {
+        clearSelection();
         return;
       }
-      if (state.tourIndex > 0) {
-        state.tourIndex -= 1;
-        renderTour();
-      }
+      const conn = event.target.closest('[data-goto-node]');
+      if (conn) selectNode(conn.dataset.gotoNode, true);
     });
-    $('#tourNext').addEventListener('click', () => {
-      if (!state.tourActive) {
-        startTour();
+  }
+
+  function initKeyboard() {
+    document.addEventListener('keydown', event => {
+      const target = event.target;
+      const typing = target && target.closest ? target.closest('input, textarea, select') : null;
+      if (event.key === 'Escape' && !typing) {
+        if (state.tourActive) {
+          stopTour();
+          return;
+        }
+        const banner = $('#flowContext');
+        if (banner && !banner.hidden) {
+          hideFlowContext();
+          state.highlight.clear();
+          updateHighlights();
+          return;
+        }
+        if (state.selected) clearSelection();
         return;
       }
-      if (state.tourIndex < FLOW.length - 1) {
-        state.tourIndex += 1;
-        renderTour();
-      } else {
-        stopTour();
+      if (event.key === '/' && !typing) {
+        const active = $('.tab-panel.active');
+        if (active && active.id === 'tab-arquitectura') {
+          event.preventDefault();
+          $('#buscar').focus();
+        }
       }
     });
   }
@@ -1881,16 +2315,21 @@ Content-Type: application/json
   }
 
   function init() {
+    summaryHtml = $('#panel').innerHTML;
     renderLanes();
     renderEdges();
     renderNodes();
     initDiagramEvents();
     initFilters();
     initSearch();
-    initTabs();
+    initPanelEvents();
+    initFlowActions();
+    initZoom();
     initTour();
     initCopy();
+    initKeyboard();
     renderFlow();
+    initTabs();
     updateHighlights();
     applyVisibility();
   }
