@@ -145,10 +145,25 @@
   .legend .line{width:22px;height:0;border-radius:0;background:none;border-top:2px solid #94a3b8}
   .legend .line.dashed{border-top-style:dashed}
   .legend .legend-sep{width:1px;height:14px;background:var(--line)}
+  .legend .frame{width:16px;height:11px;border-radius:3px;border:1.5px solid #cbd5e1;background:#fff}
+  .legend .frame.zeia{border-color:#5eead4;background:#f0fdfa}
+  .legend .frame.energy{border-color:#fcd34d;background:#fffbeb}
 
   /* ---------- SVG ---------- */
   .lane{fill:#fbfdff;stroke:#e2e8f0;stroke-width:1}
+  .lane.zone-cliente{fill:#fcfaff;stroke:#ede9fe}
+  .lane.zone-compartido{fill:#fbfdff;stroke:#e2e8f0}
+  .lane.zone-zeia{fill:#f0fdfa;stroke:#5eead4;stroke-width:1.8}
+  .lane.zone-energy{fill:#fffbeb;stroke:#fcd34d;stroke-width:1.8}
+  .lane.zone-datos-energy{fill:#fffbeb;stroke:#fde68a;stroke-width:1.4}
+  .lane.zone-externo{fill:#fdf7fb;stroke:#fbcfe8}
+  .lane.zone-nota{fill:#f8fafc;stroke:#cbd5e1;stroke-dasharray:5 4}
   .lane-label{font-size:10.5px;font-weight:800;letter-spacing:.13em;fill:#94a3b8}
+  .lane-sub{font-size:9.5px;font-weight:650;fill:#64748b;letter-spacing:.01em}
+  .lane-note{font-size:9.5px;fill:#64748b}
+  .lane.zone-zeia + .lane-label{fill:#0f766e}
+  .lane.zone-energy + .lane-label,.lane.zone-datos-energy + .lane-label{fill:#92400e}
+  .lane.zone-externo + .lane-label{fill:#9d174d}
   .node{cursor:pointer;outline:none}
   .node .box{fill:#fff;stroke:var(--layer,#94a3b8);stroke-width:1.6;filter:url(#softShadow);transition:stroke-width .15s,opacity .15s,filter .15s}
   .node .title{font-size:14px;font-weight:750;fill:#0f172a;pointer-events:none}
@@ -341,22 +356,26 @@
       <p>Empieza por la guía rápida y luego explora el mapa: haz clic en un nodo para ver qué hace, sus conexiones y cómo se opera. Usa los botones <code>+</code> / <code>−</code> para acercar, las capas para filtrar, el buscador o el recorrido guiado para seguir una pregunta.</p>
     </div>
 
+    <div class="callout info">
+      <strong>Dos proyectos en la misma EC2:</strong> <code>zeia-ia</code> (este repo, servicio FastAPI del chat en <code>/opt/zeia-cliente/app</code>) y <code>energy</code> (backend Django existente en <code>/home/ubuntu/projects/energy</code>). El dashboard <code>tanstack-zeia</code> es otro repositorio. Comparten host, ALB y nginx, pero tienen repo, usuario, entorno, proceso y despliegue propios.
+    </div>
+
     <div class="quick-guide" aria-label="El chat explicado en cuatro pasos">
       <div class="qg-item">
         <span class="qg-num">1</span>
-        <div class="qg-body"><strong>El usuario pregunta</strong><span>El dashboard envía la pregunta con su token de Django.</span></div>
+        <div class="qg-body"><strong>El usuario pregunta</strong><span>El dashboard del repo <code>tanstack-zeia</code> envía la pregunta con su token de Django.</span></div>
       </div>
       <div class="qg-item">
         <span class="qg-num">2</span>
-        <div class="qg-body"><strong>Entra a FastAPI</strong><span>ALB → nginx → <code>api_cliente.py</code>; valida sesión, cuota y empresa.</span></div>
+        <div class="qg-body"><strong>nginx enruta a <code>zeia-ia</code></strong><span><code>/api/cliente/</code> va al FastAPI del proyecto <code>zeia-ia</code>; el resto sigue al backend <code>energy</code>.</span></div>
       </div>
       <div class="qg-item">
         <span class="qg-num">3</span>
-        <div class="qg-body"><strong>El agente consulta</strong><span>OpenRouter elige herramientas; SQL de solo lectura como <code>ia_reader</code>.</span></div>
+        <div class="qg-body"><strong>Valida y consulta</strong><span><code>zeia-ia</code> valida el token contra Django (<code>energy</code>) y consulta PostgreSQL solo lectura.</span></div>
       </div>
       <div class="qg-item">
         <span class="qg-num">4</span>
-        <div class="qg-body"><strong>Vuelve la respuesta</strong><span>Markdown y gráficos al dashboard; la pregunta queda auditada en SQLite.</span></div>
+        <div class="qg-body"><strong>Vuelve la respuesta</strong><span>Markdown y gráficos al dashboard; la auditoría SQLite local de <code>zeia-ia</code> registra la pregunta.</span></div>
       </div>
     </div>
 
@@ -389,7 +408,7 @@
       <div class="diagram-card card">
         <div class="diagram-head">
           <div class="diagram-title">Flujo completo, de extremo a extremo
-            <span>Navegador → ALB → nginx → FastAPI → agente → PostgreSQL → respuesta</span>
+            <span>tanstack-zeia → ALB → nginx → FastAPI (zeia-ia) → agente → PostgreSQL (energy) → respuesta</span>
           </div>
           <div class="diagram-head-right">
             <span class="pill">Clic en un nodo</span>
@@ -402,7 +421,7 @@
           </div>
         </div>
         <div class="diagram-wrap">
-          <svg id="diagrama" viewBox="0 0 1240 770" role="img" aria-label="Diagrama interactivo de la arquitectura del asistente IA para clientes">
+          <svg id="diagrama" viewBox="0 0 1240 800" role="img" aria-label="Diagrama interactivo de la arquitectura del asistente IA para clientes, con los proyectos zeia-ia y energy separados">
             <defs>
               <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                 <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"></path>
@@ -432,6 +451,9 @@
           <span class="legend-sep" aria-hidden="true"></span>
           <span><i class="line"></i>Petición principal</span>
           <span><i class="line dashed"></i>Apoyo / auditoría</span>
+          <span class="legend-sep" aria-hidden="true"></span>
+          <span><i class="frame zeia"></i>Proyecto <code>zeia-ia</code></span>
+          <span><i class="frame energy"></i>Proyecto <code>energy</code> (backend)</span>
         </div>
         <div class="tour" id="tour">
           <div class="tour-text" id="tourText"><strong>Recorrido guiado:</strong> sigue una pregunta desde el navegador hasta PostgreSQL y vuelta.</div>
@@ -452,7 +474,7 @@
           <h2>Asistente IA para clientes</h2>
           <p class="panel-sub">Haz clic en un nodo del diagrama o en una de sus conexiones para navegar.</p>
         </div>
-        <p>Servicio FastAPI independiente de Django que responde preguntas en lenguaje natural sobre el consumo eléctrico de la empresa del usuario. Usa el mismo token del dashboard, consulta PostgreSQL como <code>ia_reader</code> y devuelve texto Markdown y gráficos.</p>
+        <p>El proyecto <code>zeia-ia</code> (este repo) es un servicio FastAPI separado del backend <code>energy</code> (Django), aunque comparte la misma EC2, el ALB y nginx. Responde preguntas sobre el consumo eléctrico usando el token del dashboard, valida contra Django y consulta PostgreSQL como <code>ia_reader</code>.</p>
         <div class="mini-stats">
           <div><strong>4</strong><span>endpoints</span></div>
           <div><strong>10</strong><span>preguntas/hora</span></div>
@@ -461,7 +483,8 @@
         </div>
         <h3>Cómo leer el diagrama</h3>
         <ul>
-          <li>Los colores indican la capa: cliente, borde, servicio, datos, externo o plataforma.</li>
+          <li>Los colores de los nodos indican la capa: cliente, borde, servicio, datos, externo o plataforma.</li>
+          <li>El <strong>marco verde</strong> agrupa el proyecto <code>zeia-ia</code> (este repo) y el <strong>marco ámbar</strong> el backend <code>energy</code> (Django y su base). Son despliegues separados.</li>
           <li>Las flechas muestran el sentido de la petición; las líneas discontinuas son llamadas de apoyo o auditoría.</li>
           <li>Al seleccionar un nodo verás qué hace, sus conexiones (clicables), configuración, archivos, comandos y límites.</li>
           <li>Haz clic en el fondo del diagrama o en «← Resumen» para volver aquí. Usa <code>+</code> / <code>−</code> / <code>Ajustar</code> para el zoom.</li>
@@ -469,6 +492,9 @@
         <h3>Estado actual</h3>
         <dl class="kv">
           <dt>URL pública</dt><dd>https://api.energy.zeia.com.pe/api/cliente</dd>
+          <dt>Repo chat</dt><dd>zeia-ia · /opt/zeia-cliente/app</dd>
+          <dt>Backend</dt><dd>energy (Django) · otro repo</dd>
+          <dt>Frontend</dt><dd>tanstack-zeia · otro repo</dd>
           <dt>Runtime</dt><dd>f992ba9 · servicio activo</dd>
           <dt>Modelo</dt><dd>qwen/qwen3-coder</dd>
           <dt>Tests</dt><dd>320 OK (45 del chat)</dd>
@@ -481,15 +507,18 @@
     <details class="glossary">
       <summary>Glosario rápido de términos</summary>
       <dl class="glossary-grid">
+        <div><dt><code>zeia-ia</code></dt><dd>Este repositorio: servicio FastAPI del chat. Se despliega en <code>/opt/zeia-cliente/app</code> con su propia unidad systemd, venv y entorno.</dd></div>
+        <div><dt><code>energy</code> (backend)</dt><dd>Proyecto Django existente, repositorio separado. Vive en <code>/home/ubuntu/projects/energy</code> bajo supervisor/gunicorn; valida tokens y es dueño de la base PostgreSQL.</dd></div>
+        <div><dt><code>tanstack-zeia</code></dt><dd>Proyecto del dashboard React que monta la pantalla del chat. Es otro repositorio y otro despliegue.</dd></div>
         <div><dt>ALB</dt><dd>Balanceador de carga de AWS. Recibe HTTPS y lo reenvía a nginx dentro de la VPC.</dd></div>
-        <div><dt>nginx</dt><dd>Proxy inverso de la EC2. Manda <code>/api/cliente/</code> a FastAPI y el resto a Django.</dd></div>
-        <div><dt>FastAPI / uvicorn</dt><dd>Servicio <code>api_cliente.py</code> y servidor que lo ejecuta en el puerto interno 8010.</dd></div>
+        <div><dt>nginx</dt><dd>Proxy inverso de la EC2 compartida. Manda <code>/api/cliente/</code> al proyecto <code>zeia-ia</code> y el resto al backend <code>energy</code>.</dd></div>
+        <div><dt>FastAPI / uvicorn</dt><dd>Servicio <code>api_cliente.py</code> del proyecto <code>zeia-ia</code>, ejecutado en el puerto interno 8010.</dd></div>
         <div><dt>Worker</dt><dd>Proceso que atiende peticiones. Aquí hay uno solo; por eso sesiones y cuota viven en memoria.</dd></div>
         <div><dt>Token de Django</dt><dd>Credencial del usuario en el dashboard. Se envía como <code>Authorization: Token &lt;token&gt;</code>.</dd></div>
         <div><dt><code>ia_reader</code></dt><dd>Rol de PostgreSQL de solo lectura que solo puede consultar las vistas del esquema <code>ia</code>.</dd></div>
         <div><dt><code>SET LOCAL</code></dt><dd>Fija los ids de empresa solo durante la transacción actual; sin él, las vistas no devuelven filas.</dd></div>
         <div><dt>Tool call</dt><dd>Llamada que hace el modelo a una herramienta (<code>run_query</code>, <code>render_chart</code>, etc.).</dd></div>
-        <div><dt><code>charts[]</code></dt><dd>Lista de gráficos normalizados que el backend devuelve para que el frontend los dibuje.</dd></div>
+        <div><dt><code>charts[]</code></dt><dd>Lista de gráficos normalizados que el servicio <code>zeia-ia</code> devuelve para que el frontend los dibuje.</dd></div>
         <div><dt><code>billingcycle</code></dt><dd>Tabla de ciclos de facturación con consumo y monto mensual; evita escanear <code>readings_reading</code>.</dd></div>
         <div><dt>Auditoría SQLite</dt><dd>Archivo local <code>cliente_chat.sqlite</code> con el detalle interno de cada pregunta.</dd></div>
         <div><dt>Fallback</dt><dd>Respuesta de respaldo con la última consulta útil si el modelo no cierra a tiempo.</dd></div>
@@ -503,7 +532,7 @@
       <p>Diez pasos desde el login hasta la respuesta. Cada paso puede resaltarse en el diagrama para ver qué piezas intervienen.</p>
     </div>
     <div class="callout info flow-callout">
-      <div><strong>Idea clave:</strong> el navegador nunca habla directo con PostgreSQL ni con OpenRouter. Todo pasa por el ALB, nginx y el servicio FastAPI; la base solo se consulta como <code>ia_reader</code> y con la empresa fijada en la transacción.</div>
+      <div><strong>Idea clave:</strong> el navegador nunca habla directo con PostgreSQL ni con OpenRouter. Todo pasa por el ALB, nginx y el servicio FastAPI del proyecto <code>zeia-ia</code>; Django (<code>energy</code>) solo valida el token y la base solo se consulta como <code>ia_reader</code> con la empresa fijada en la transacción.</div>
       <button class="btn small primary" id="flowTourStart" type="button">Ver recorrido en el diagrama</button>
     </div>
     <div class="flow" id="flujo"></div>
@@ -520,12 +549,12 @@
         <span class="icon">🌐</span>
         <h3>CORS estricto</h3>
         <p>Solo se permite el origen exacto <code>https://administrador.zeia.com.pe</code>. Métodos <code>GET</code> y <code>POST</code>; headers <code>Authorization</code> y <code>Content-Type</code>.</p>
-        <p>No se usan cookies ni <code>credentials: 'include'</code>. Un origen distinto, un subdominio o <code>www</code> no funcionará hasta agregarlo en el backend.</p>
+        <p>No se usan cookies ni <code>credentials: 'include'</code>. Un origen distinto, un subdominio o <code>www</code> no funcionará hasta agregarlo en <code>CLIENTE_CORS_ORIGINS</code> del servicio <code>zeia-ia</code>.</p>
       </div>
       <div class="content-card card blue">
         <span class="icon">🔐</span>
         <h3>Token de Django</h3>
-        <p>El header es <code>Authorization: Token &lt;token&gt;</code>, no <code>Bearer</code> ni JWT. El backend valida contra <code>GET /api/v1/user/me/</code> con timeout de 5 s.</p>
+        <p>El header es <code>Authorization: Token &lt;token&gt;</code>, no <code>Bearer</code> ni JWT. <code>zeia-ia</code> valida el token contra el backend <code>energy</code> (Django) llamando a <code>GET /api/v1/user/me/</code> con timeout de 5 s.</p>
         <p>La caché usa <code>sha256</code> del token y dura 5 minutos; el token en claro nunca se guarda ni se loguea.</p>
       </div>
       <div class="content-card card accent">
@@ -684,7 +713,11 @@
   <section class="tab-panel" id="tab-operacion" role="tabpanel" aria-labelledby="tabbtn-operacion">
     <div class="section-head">
       <h2>Operación y despliegue</h2>
-      <p>El servicio vive en la misma EC2 que Django (<code>172.31.24.119</code>), pero es un proceso aparte con su propio usuario, unidad systemd, entorno y límites de memoria.</p>
+      <p><code>zeia-ia</code> y el backend <code>energy</code> viven en la misma EC2 (<code>172.31.24.119</code>), pero son proyectos separados con repo, usuario, proceso, entorno y despliegue propios. Solo comparten host, ALB y nginx.</p>
+    </div>
+
+    <div class="callout info">
+      <strong>Mapa de proyectos:</strong> <code>tanstack-zeia</code> es el dashboard React (otro repo); <code>zeia-ia</code> es este repo (FastAPI del chat en <code>/opt/zeia-cliente/app</code>, systemd <code>zeia-cliente.service</code>, puerto <code>8010</code>); <code>energy</code> es el backend Django existente (<code>/home/ubuntu/projects/energy</code>, supervisor/gunicorn, API <code>/api/v1/user/me/</code> y base PostgreSQL <code>energy</code>). Un despliegue de <code>zeia-ia</code> no reinicia ni modifica el backend <code>energy</code>.
     </div>
 
     <div class="grid two">
@@ -732,14 +765,15 @@
       <table>
         <thead><tr><th>Ruta</th><th>Qué es</th></tr></thead>
         <tbody>
-          <tr><td class="mono">/opt/zeia-cliente/app</td><td>Repositorio <code>zeia-ia</code> desplegado (runtime actual <code>f992ba9</code>).</td></tr>
-          <tr><td class="mono">/opt/zeia-cliente/venv</td><td>Virtualenv del servicio.</td></tr>
-          <tr><td class="mono">/etc/zeia-cliente.env</td><td>Variables de producción, incluida <code>OPENROUTER_API_KEY</code>. Permisos <code>600 root:root</code>.</td></tr>
-          <tr><td class="mono">/etc/systemd/system/zeia-cliente.service</td><td>Unidad systemd: usuario, memoria, hardening, reinicio automático.</td></tr>
-          <tr><td class="mono">/opt/zeia-cliente/app/data/cliente_chat.sqlite</td><td>Auditoría de preguntas y tokens.</td></tr>
-          <tr><td class="mono">/etc/nginx/sites-available/energy</td><td>Proxy <code>/api/cliente/</code> → <code>127.0.0.1:8010</code> y resto de rutas a Django.</td></tr>
-          <tr><td class="mono">/root/energy.nginx.bak.20261202T211525</td><td>Backup del sitio nginx antes del cambio.</td></tr>
-          <tr><td class="mono">/home/ubuntu/projects/energy/gunicorn.sock</td><td>Socket de Django/gunicorn (no se toca en este piloto).</td></tr>
+          <tr><td class="mono">/opt/zeia-cliente/app</td><td>Repositorio <code>zeia-ia</code> desplegado (proyecto del chat; runtime actual <code>f992ba9</code>).</td></tr>
+          <tr><td class="mono">/opt/zeia-cliente/venv</td><td>Virtualenv propio del proyecto <code>zeia-ia</code>.</td></tr>
+          <tr><td class="mono">/etc/zeia-cliente.env</td><td>Variables de producción de <code>zeia-ia</code>, incluida <code>OPENROUTER_API_KEY</code>. Permisos <code>600 root:root</code>.</td></tr>
+          <tr><td class="mono">/etc/systemd/system/zeia-cliente.service</td><td>Unidad systemd exclusiva de <code>zeia-ia</code>: usuario, memoria, hardening, reinicio automático.</td></tr>
+          <tr><td class="mono">/opt/zeia-cliente/app/data/cliente_chat.sqlite</td><td>Auditoría local de <code>zeia-ia</code>: preguntas y tokens.</td></tr>
+          <tr><td class="mono">/etc/nginx/sites-available/energy</td><td>Proxy compartido en la EC2: <code>/api/cliente/</code> → <code>127.0.0.1:8010</code> (zeia-ia) y resto de rutas → Django (energy).</td></tr>
+          <tr><td class="mono">/root/energy.nginx.bak.20261202T211525</td><td>Backup del sitio nginx antes de añadir la ruta del chat.</td></tr>
+          <tr><td class="mono">/home/ubuntu/projects/energy</td><td>Repositorio del backend <code>energy</code> (Django), proyecto separado de <code>zeia-ia</code>; no se modifica en este piloto.</td></tr>
+          <tr><td class="mono">/home/ubuntu/projects/energy/gunicorn.sock</td><td>Socket del backend <code>energy</code> (Django/gunicorn); no se toca desde <code>zeia-ia</code>.</td></tr>
         </tbody>
       </table>
     </div>
@@ -748,9 +782,9 @@
       <div class="content-card card accent">
         <h3>Runbook de despliegue</h3>
         <ol style="margin:8px 0 0;padding-left:20px;color:#475569;font-size:13px">
-          <li>Confirmar que el repo de producción está limpio y en el commit esperado.</li>
+          <li>Confirmar que el repo <code>zeia-ia</code> en <code>/opt/zeia-cliente/app</code> está limpio y en el commit esperado.</li>
           <li>Traer el código (<code>git pull --ff-only</code> o bundle + <code>merge --ff-only</code>).</li>
-          <li>Reiniciar <code>zeia-cliente</code>.</li>
+          <li>Reiniciar solo <code>zeia-cliente</code> (no toca el backend <code>energy</code> ni supervisor).</li>
           <li>Verificar <code>/health</code> local y público.</li>
           <li>Hacer una pregunta real con un token válido y revisar la auditoría.</li>
           <li>Si falla, volver al commit anterior y reiniciar.</li>
@@ -870,7 +904,7 @@ Content-Type: application/json
       <div class="content-card card blue">
         <h3>Formato de charts[]</h3>
         <p><code>chart_type</code>: <code>line</code>, <code>bar</code>, <code>area</code> o <code>pie</code>. <code>x</code> es un array de etiquetas; cada <code>series[].data</code> se alinea por índice con <code>x</code>. Los <code>null</code> son huecos.</p>
-        <p><code>pie</code> usa una sola serie: <code>x[i]</code> es la etiqueta y <code>series[0].data[i]</code> el valor. <code>y_unit</code> puede venir vacío. El backend sanea y deduplica por contenido.</p>
+        <p><code>pie</code> usa una sola serie: <code>x[i]</code> es la etiqueta y <code>series[0].data[i]</code> el valor. <code>y_unit</code> puede venir vacío. El servicio <code>zeia-ia</code> sanea y deduplica por contenido.</p>
         <p>Si <code>chart_type</code> no es uno de los cuatro, el frontend debe ignorar ese gráfico.</p>
       </div>
     </div>
@@ -903,7 +937,7 @@ Content-Type: application/json
   <section class="tab-panel" id="tab-archivos" role="tabpanel" aria-labelledby="tabbtn-archivos">
     <div class="section-head">
       <h2>Archivos y commits</h2>
-      <p>Mapa del código que implementa el chat de clientes, el esquema de seguridad y las pruebas. El chat interno (<code>webapp.py</code>, <code>cli.py</code>, bot) no se modifica.</p>
+      <p>Mapa del código del proyecto <code>zeia-ia</code> que implementa el chat de clientes, el esquema de seguridad y las pruebas. El backend <code>energy</code> (Django) es otro repositorio y no se modifica para este chat; el chat interno (<code>webapp.py</code>, <code>cli.py</code>, bot) tampoco.</p>
     </div>
 
     <div class="table-wrap">
@@ -980,13 +1014,13 @@ Content-Type: application/json
       title: 'Usuario',
       subLines: ['administrador.zeia.com.pe', 'Authorization: Token'],
       layer: 'cliente',
-      x: 25, y: 60, w: 190, h: 70,
+      x: 25, y: 70, w: 190, h: 70,
       icon: '👤',
-      summary: 'Persona autenticada en el dashboard de ZEIA. El asistente no tiene login propio: reutiliza el token de Django.',
+      summary: 'Persona autenticada en el dashboard de ZEIA (proyecto tanstack-zeia). El asistente no tiene login propio: reutiliza el token del backend energy.',
       details: [
-        'Inicia sesión en `https://administrador.zeia.com.pe` (dashboard tanstack-zeia).',
+        'Inicia sesión en `https://administrador.zeia.com.pe` (dashboard del proyecto `tanstack-zeia`, repo separado).',
         'El dashboard ya dispone del token de Django y lo envía como `Authorization: Token <token>`.',
-        'El backend valida el token contra Django; no guarda usuarios ni contraseñas.'
+        'El backend `energy` valida el token; `zeia-ia` no guarda usuarios ni contraseñas.'
       ],
       config: [
         ['Origen', 'https://administrador.zeia.com.pe'],
@@ -994,7 +1028,7 @@ Content-Type: application/json
         ['Alcance', 'empresas asignadas al usuario']
       ],
       limits: [
-        'Si el token se revoca, la caché del backend puede tardar hasta 5 min en reflejarlo.',
+        'Si el token se revoca, la caché de `zeia-ia` puede tardar hasta 5 min en reflejarlo.',
         'Un 401 obliga a limpiar la sesión local y volver al login.'
       ],
       files: ['docs/chat_cliente_frontend.md']
@@ -1003,16 +1037,18 @@ Content-Type: application/json
       title: 'Frontend',
       subLines: ['tanstack-zeia · React', 'Markdown + gráficos', 'timeout 180 s'],
       layer: 'cliente',
-      x: 25, y: 170, w: 190, h: 110,
+      x: 25, y: 180, w: 190, h: 110,
       icon: '🌐',
-      summary: 'Aplicación React (tanstack-zeia) que monta la pantalla del asistente y renderiza la respuesta.',
+      summary: 'Aplicación React del proyecto tanstack-zeia (repo frontend aparte) que monta la pantalla del asistente y renderiza la respuesta.',
       details: [
+        'Pertenece al proyecto `tanstack-zeia`, separado del backend `energy` y del servicio `zeia-ia`.',
         'Configura `VITE_CHAT_API_URL=https://api.energy.zeia.com.pe/api/cliente` (sin barra final).',
         'Llama `GET /me` al montar, `POST /chat` para preguntar y `POST /reset` para nueva conversación.',
         'Renderiza `answer` como Markdown saneado (react-markdown + remark-gfm + rehype-sanitize) y `charts[]` con la librería del dashboard.',
         'Guarda `session_id` en el estado de la pantalla (p. ej. `sessionStorage`) y lo reenvía en cada mensaje; timeout de 180 s; no reintenta automáticamente.'
       ],
       config: [
+        ['Proyecto', 'tanstack-zeia (repo frontend)'],
         ['URL', 'https://api.energy.zeia.com.pe/api/cliente'],
         ['CORS', 'https://administrador.zeia.com.pe'],
         ['Timeout', '180 s (AbortController)'],
@@ -1021,7 +1057,7 @@ Content-Type: application/json
       limits: [
         'No hay streaming SSE: la respuesta llega completa al final.',
         'No hay selector de empresa: el agente usa todas las empresas del usuario.',
-        'Si el origen cambia, el backend debe agregarlo a `CLIENTE_CORS_ORIGINS` y reiniciar.'
+        'Si el origen cambia, `zeia-ia` debe agregarlo a `CLIENTE_CORS_ORIGINS` y reiniciar.'
       ],
       files: ['docs/chat_cliente_frontend.md']
     },
@@ -1029,9 +1065,9 @@ Content-Type: application/json
       title: 'ALB / TLS',
       subLines: ['HTTPS 443', 'idle timeout 300 s'],
       layer: 'borde',
-      x: 260, y: 80, w: 190, h: 90,
+      x: 260, y: 70, w: 190, h: 90,
       icon: '⚖️',
-      summary: 'Application Load Balancer de AWS: termina TLS y reparte el tráfico hacia la EC2 de nginx.',
+      summary: 'Application Load Balancer de AWS: termina TLS y reparte el tráfico hacia nginx en la EC2 compartida.',
       details: [
         'Escucha HTTPS 443 con el certificado de `api.energy.zeia.com.pe`.',
         'Idle timeout configurado a 300 s para respuestas largas del agente.',
@@ -1051,12 +1087,13 @@ Content-Type: application/json
       title: 'nginx (EC2)',
       subLines: ['172.31.24.119:80', '/api/cliente/ → :8010', 'resto → gunicorn'],
       layer: 'borde',
-      x: 260, y: 220, w: 190, h: 110,
+      x: 260, y: 205, w: 190, h: 110,
       icon: '🧭',
-      summary: 'Proxy inverso de la EC2. Separa el chat de clientes del resto de Django y aplica timeouts largos.',
+      summary: 'Proxy inverso de la EC2 compartida. Manda /api/cliente/ al proyecto zeia-ia y el resto de rutas al backend energy (Django).',
       details: [
-        '`location ^~ /api/cliente/` → `http://127.0.0.1:8010`.',
-        'El resto de rutas (`/`) → gunicorn de Django por unix socket.',
+        '`location ^~ /api/cliente/` → `http://127.0.0.1:8010` (proyecto `zeia-ia`).',
+        'El resto de rutas (`/`) → gunicorn del backend `energy` por unix socket.',
+        'El sitio `/etc/nginx/sites-available/energy` ya existía; solo se añadió el bloque del chat.',
         'Timeouts de 300 s en lectura/escritura; `proxy_connect_timeout 10s`.',
         '`server_name api.energy.zeia.com.pe`; escucha en 80 porque TLS termina en el ALB.'
       ],
@@ -1077,18 +1114,21 @@ Content-Type: application/json
     },
     django: {
       title: 'Django + gunicorn',
-      subLines: ['API existente · supervisor', 'GET /api/v1/user/me/'],
+      subLines: ['proyecto energy · supervisor', '/home/ubuntu/projects/energy', 'GET /api/v1/user/me/'],
       layer: 'servicio',
-      x: 260, y: 560, w: 190, h: 100,
+      x: 260, y: 425, w: 190, h: 110,
       icon: '🐍',
-      summary: 'API existente de Django, sin cambios para este piloto. Valida tokens y entrega el perfil del usuario.',
+      summary: 'Backend existente energy (proyecto Django separado de zeia-ia), sin cambios para este piloto. Valida tokens y entrega el perfil del usuario.',
       details: [
+        'Pertenece al proyecto `energy`, con su propio repositorio y despliegue en `/home/ubuntu/projects/energy`.',
         'Corre bajo supervisor con gunicorn (3 workers) y celery beat/worker.',
         'Expone `GET /api/v1/user/me/`, que devuelve usuario, `is_user_energy_monitoring`, empresas y módulos.',
         'nginx le pasa el resto de rutas por unix socket.',
-        'No comparte proceso ni memoria con `api_cliente.py`.'
+        'No comparte repo, proceso, venv ni memoria con `zeia-ia` (`api_cliente.py`).'
       ],
       config: [
+        ['Proyecto', 'energy (repo backend Django)'],
+        ['Ruta', '/home/ubuntu/projects/energy'],
         ['Servicio', 'supervisor · gunicorn'],
         ['Workers', '3'],
         ['Ruta usada', 'GET /api/v1/user/me/'],
@@ -1103,16 +1143,19 @@ Content-Type: application/json
       title: 'api_cliente.py',
       subLines: ['FastAPI · uvicorn', '127.0.0.1:8010', '1 worker'],
       layer: 'servicio',
-      x: 500, y: 50, w: 220, h: 100,
+      x: 500, y: 70, w: 220, h: 100,
       icon: '⚡',
-      summary: 'Servicio FastAPI independiente del proyecto Django. Expone health, me, chat y reset.',
+      summary: 'Servicio FastAPI del proyecto zeia-ia (repo independiente del backend energy). Expone health, me, chat y reset.',
       details: [
+        'Es el núcleo del proyecto `zeia-ia`, desplegado en `/opt/zeia-cliente/app` con venv, env y systemd propios.',
         'Se ejecuta con uvicorn en `127.0.0.1:8010`, un solo worker.',
         'CORS restringido a `https://administrador.zeia.com.pe`, métodos GET/POST y headers Authorization/Content-Type.',
         'Crea el agente por sesión con `crear_agente()`: contexto de la empresa + prompt de cliente.',
         'Valida el mensaje (1–2000 caracteres), sesión, cuota y serializa una pregunta por conversación con `sesion.lock`.'
       ],
       config: [
+        ['Proyecto', 'zeia-ia (repo independiente)'],
+        ['Ruta', '/opt/zeia-cliente/app'],
         ['Archivo', 'api_cliente.py'],
         ['Puerto', '127.0.0.1:8010'],
         ['Worker', '1 (uvicorn)'],
@@ -1134,12 +1177,13 @@ Content-Type: application/json
       title: 'auth_cliente',
       subLines: ['Token Django', 'caché 5 min (sha256)'],
       layer: 'servicio',
-      x: 500, y: 185, w: 220, h: 80,
+      x: 500, y: 205, w: 220, h: 80,
       icon: '🔐',
-      summary: 'Valida el token de Django y resuelve las empresas del usuario. No guarda usuarios ni claves.',
+      summary: 'Valida el token contra el backend energy (Django) y resuelve las empresas del usuario. No guarda usuarios ni claves.',
       details: [
         'Lee `Authorization: Token <token>`; si falta o está mal formado → 401.',
-        'Llama `GET https://api.energy.zeia.com.pe/api/v1/user/me/` con timeout de 5 s.',
+        'Llama por HTTPS al backend `energy` (proyecto Django separado): `GET https://api.energy.zeia.com.pe/api/v1/user/me/` con timeout de 5 s.',
+        'La llamada sale por ALB → nginx → gunicorn de `energy`; no comparte proceso con Django.',
         'Comprueba `is_user_energy_monitoring`, empresas y, si `CLIENTE_MODULO_URL` está configurado, el módulo del asistente.',
         'Cachea el resultado 5 min usando sha256 del token; nunca guarda el token en claro.'
       ],
@@ -1160,9 +1204,9 @@ Content-Type: application/json
       title: 'Sesiones y límites',
       subLines: ['TTL 30 min · 2 sesiones', '10 preguntas/hora'],
       layer: 'servicio',
-      x: 500, y: 295, w: 220, h: 80,
+      x: 500, y: 315, w: 220, h: 80,
       icon: '🧾',
-      summary: 'Sesiones con dueño, límite de preguntas por hora y auditoría local.',
+      summary: 'Sesiones con dueño, límite de preguntas por hora y auditoría SQLite local del proyecto zeia-ia.',
       details: [
         'Cada sesión pertenece a un `user_id` y a un conjunto exacto de `enterprise_ids`; si no coincide → 404.',
         'TTL de 30 min por inactividad; máximo 2 sesiones por usuario (la más antigua se elimina).',
@@ -1191,11 +1235,11 @@ Content-Type: application/json
       title: 'contexto_cliente',
       subLines: ['Sedes · tableros · puntos', 'ciclos de facturación'],
       layer: 'servicio',
-      x: 500, y: 405, w: 220, h: 80,
+      x: 500, y: 425, w: 220, h: 80,
       icon: '🏢',
-      summary: 'Arma el contexto de la empresa que se inyecta al prompt: sedes, tableros, puntos y ciclos de facturación.',
+      summary: 'Arma el contexto de la empresa leyendo las vistas ia de la base del backend energy: sedes, tableros, puntos y ciclos de facturación.',
       details: [
-        'Consulta las vistas `ia` como `ia_reader` con `SET LOCAL ia.enterprise_ids`.',
+        'Consulta las vistas `ia` de la base `energy` (proyecto backend) como `ia_reader` con `SET LOCAL ia.enterprise_ids`.',
         'Genera un texto compacto con ids para que el modelo filtre sin adivinar nombres.',
         'Incluye los últimos ciclos de `enterprises_billingcycle` (consumo y monto) para responder preguntas mensuales sin escanear `readings_reading`.',
         '`build_prompt_cliente()` añade reglas de la empresa, la regla mensual y la fecha de hoy (Lima).'
@@ -1216,7 +1260,7 @@ Content-Type: application/json
       title: 'EnergyAgent',
       subLines: ['Loop OpenRouter', 'guardián anti-bucle', '8 iter · 5 rondas · 3 gráficos'],
       layer: 'servicio',
-      x: 760, y: 50, w: 200, h: 110,
+      x: 760, y: 70, w: 200, h: 110,
       icon: '🧠',
       summary: 'Loop de conversación y function calling contra OpenRouter, con guardián anti-bucle.',
       details: [
@@ -1246,7 +1290,7 @@ Content-Type: application/json
       title: 'Herramientas',
       subLines: ['run_query · render_chart', 'sin PDFs ni list_schemas'],
       layer: 'servicio',
-      x: 760, y: 195, w: 200, h: 90,
+      x: 760, y: 215, w: 200, h: 90,
       icon: '🧰',
       summary: 'Herramientas que el modelo puede invocar. En clientes no hay PDFs ni introspección de esquemas.',
       details: [
@@ -1271,10 +1315,11 @@ Content-Type: application/json
       title: 'db.py (capa segura)',
       subLines: ['SQL solo lectura', 'ia_reader · SET LOCAL', 'timeout 45 s'],
       layer: 'servicio',
-      x: 760, y: 320, w: 200, h: 100,
+      x: 760, y: 340, w: 200, h: 100,
       icon: '🗄️',
-      summary: 'Capa de acceso a datos con validación SQL y aislamiento por empresa.',
+      summary: 'Capa de acceso del proyecto zeia-ia a la base PostgreSQL del backend energy, con validación SQL y aislamiento por empresa.',
       details: [
+        'Pertenece a `zeia-ia`; se conecta a la base `energy` con el rol de solo lectura `ia_reader`.',
         '`validate_sql_cliente()` solo permite SELECT/WITH/EXPLAIN y bloquea `set_config`, `pg_*`, `information_schema`, `public.`, `dblink`, etc.',
         'Añade `LIMIT 201` si la consulta no trae límite; devuelve máximo 200 filas.',
         "Abre una transacción en `IA_DB`, ejecuta `SET LOCAL ia.enterprise_ids = '<ids>'` y luego el SQL.",
@@ -1299,7 +1344,7 @@ Content-Type: application/json
       title: 'charts.py',
       subLines: ['saneado + dedup'],
       layer: 'servicio',
-      x: 760, y: 455, w: 200, h: 70,
+      x: 760, y: 475, w: 200, h: 70,
       icon: '📊',
       summary: 'Normaliza y deduplica los gráficos antes de devolverlos al frontend.',
       details: [
@@ -1315,7 +1360,7 @@ Content-Type: application/json
         ['Máx. por respuesta', '3 (config del agente)']
       ],
       limits: [
-        'El backend no valida que las cifras del gráfico sean correctas; solo su forma.',
+        '`zeia-ia` no valida que las cifras del gráfico sean correctas; solo su forma.',
         'El frontend debe ignorar tipos desconocidos.'
       ],
       files: ['src/charts.py']
@@ -1324,7 +1369,7 @@ Content-Type: application/json
       title: 'OpenRouter',
       subLines: ['qwen/qwen3-coder', 'chat completions · temp. 0.1'],
       layer: 'externo',
-      x: 990, y: 50, w: 220, h: 100,
+      x: 990, y: 70, w: 220, h: 100,
       icon: '☁️',
       summary: 'Proveedor externo del modelo. Recibe el prompt y las tools, y devuelve texto o tool calls.',
       details: [
@@ -1348,13 +1393,14 @@ Content-Type: application/json
     },
     postgres: {
       title: 'PostgreSQL energy',
-      subLines: ['172.31.29.136:5432', 'esquema ia · rol ia_reader', 'readings_reading 13.8 M / 27 GB'],
+      subLines: ['backend energy · 172.31.29.136', 'esquema ia · rol ia_reader', 'readings_reading 13.8 M / 27 GB'],
       layer: 'datos',
-      x: 990, y: 320, w: 220, h: 130,
+      x: 990, y: 325, w: 220, h: 130,
       icon: '🐘',
-      summary: 'Base PostgreSQL `energy` con las vistas del esquema `ia` y el rol de solo lectura `ia_reader`.',
+      summary: 'Base PostgreSQL energy del proyecto backend. zeia-ia solo accede a las vistas del esquema ia con el rol de solo lectura ia_reader.',
       details: [
-        'Host privado `172.31.29.136:5432`, base `energy`.',
+        'Host privado `172.31.29.136:5432`, base `energy`: la base y el esquema `ia` pertenecen al backend `energy`.',
+        '`zeia-ia` es un proyecto aparte y solo entra con el rol `ia_reader`.',
         '`ia_reader` solo tiene USAGE en `ia` y SELECT en las vistas; no ve `public`.',
         'Las vistas usan `security_barrier` y filtran por `ia.enterprise_ids()`.',
         '`readings_reading`: ~13.8 M filas / 27 GB; índices BRIN y btree.',
@@ -1379,18 +1425,19 @@ Content-Type: application/json
     },
     sqlite: {
       title: 'Auditoría SQLite',
-      subLines: ['data/cliente_chat.sqlite', 'tabla preguntas'],
+      subLines: ['zeia-ia · data/cliente_chat.sqlite', 'tabla preguntas'],
       layer: 'datos',
-      x: 990, y: 480, w: 220, h: 90,
+      x: 760, y: 570, w: 200, h: 80,
       icon: '🧾',
-      summary: 'Auditoría local de preguntas: quién preguntó, qué SQL corrió, tokens, duración y error.',
+      summary: 'Auditoría local del proyecto zeia-ia: quién preguntó, qué SQL corrió, tokens, duración y error.',
       details: [
-        'Archivo `data/cliente_chat.sqlite`, tabla `preguntas`.',
+        'Archivo `data/cliente_chat.sqlite`, tabla `preguntas`; vive dentro del despliegue de `zeia-ia`.',
         'Se escribe después de cada pregunta, incluso si hubo error.',
         'Sirve para costos, depuración y para investigar respuestas incorrectas.',
         'El detalle de errores internos (incluido SQL) queda aquí, no en la respuesta HTTP.'
       ],
       config: [
+        ['Proyecto', 'zeia-ia (auditoría local)'],
         ['Archivo', 'data/cliente_chat.sqlite'],
         ['Tabla', 'preguntas'],
         ['Campos', 'fecha, user_id, enterprise_ids, session_id, pregunta, queries, tokens, duración, error'],
@@ -1404,23 +1451,26 @@ Content-Type: application/json
     },
     systemd: {
       title: 'Plataforma · EC2 172.31.24.119',
-      subLines: ['systemd: zeia-cliente.service · /etc/zeia-cliente.env · 1 worker · logs: journalctl'],
+      subLines: ['EC2 compartida: zeia-ia (systemd zeia-cliente) y backend energy (supervisor/gunicorn)', 'zeia-cliente.service · /etc/zeia-cliente.env · 1 worker · logs: journalctl'],
       layer: 'plataforma',
-      x: 25, y: 680, w: 1190, h: 60,
+      x: 25, y: 695, w: 1190, h: 72,
       icon: '⚙️',
-      summary: 'Unidad systemd que mantiene el servicio vivo y aísla recursos.',
+      summary: 'La EC2 aloja dos proyectos desplegados por separado: zeia-ia (esta unidad systemd) y el backend energy (Django bajo supervisor/gunicorn).',
       details: [
-        '`zeia-cliente.service`, usuario `zeiacliente`, grupo `zeiacliente`.',
+        'Host compartido con el backend `energy`, que vive en `/home/ubuntu/projects/energy`: mismo servidor, distinto repo, usuario, proceso, entorno y despliegue.',
+        '`zeia-cliente.service` es exclusivo de `zeia-ia`: usuario `zeiacliente`, grupo `zeiacliente`.',
         '`MemoryHigh=1G`, `MemoryMax=1536M`, `MemorySwapMax=0`.',
         '`NoNewPrivileges`, `PrivateTmp`, `ProtectSystem=strict`, `ProtectHome`, `ReadWritePaths` solo `data`.',
         '`Restart=always`, `RestartSec=5`; logs en journalctl.',
         'Variables en `/etc/zeia-cliente.env` (600 root:root).'
       ],
       config: [
+        ['Proyecto', 'zeia-ia (este repo)'],
         ['Unidad', '/etc/systemd/system/zeia-cliente.service'],
         ['Usuario', 'zeiacliente (uid 999)'],
         ['WorkingDirectory', '/opt/zeia-cliente/app'],
         ['Python', '/opt/zeia-cliente/venv/bin/python'],
+        ['Backend en host', 'energy · /home/ubuntu/projects/energy · supervisor'],
         ['Memoria', 'High 1G / Max 1536M / Swap 0']
       ],
       limits: [
@@ -1437,38 +1487,89 @@ Content-Type: application/json
   };
 
   const LANES = [
-    { x: 10, y: 30, w: 220, h: 270, label: 'CLIENTE' },
-    { x: 245, y: 30, w: 220, h: 630, label: 'BORDE / RED' },
-    { x: 480, y: 30, w: 490, h: 590, label: 'SERVICIOS (EC2)' },
-    { x: 980, y: 30, w: 240, h: 590, label: 'DATOS / EXTERNO' }
+    {
+      x: 10, y: 20, w: 220, h: 290, label: 'CLIENTE', tone: 'cliente',
+      sublabel: 'tanstack-zeia · repo frontend'
+    },
+    {
+      x: 245, y: 20, w: 220, h: 320, label: 'BORDE / RED', tone: 'compartido',
+      sublabel: 'compartido en la EC2 · ALB + nginx'
+    },
+    {
+      x: 480, y: 20, w: 490, h: 650, label: 'PROYECTO ZEIA-IA', tone: 'zeia',
+      sublabel: 'FastAPI · repo independiente · /opt/zeia-cliente/app',
+      notes: [
+        'Repo: zeia-ia (GitHub)',
+        'Despliegue: /opt/zeia-cliente/app',
+        'systemd: zeia-cliente.service',
+        'venv y env propios (zeiacliente)'
+      ],
+      noteX: 500, noteY: 552, noteGap: 14
+    },
+    {
+      x: 245, y: 360, w: 220, h: 310, label: 'PROYECTO ENERGY', tone: 'energy',
+      sublabel: 'backend Django · repo energy',
+      notes: [
+        'Repo: energy (backend, GitLab)',
+        'Ruta: /home/ubuntu/projects/energy',
+        'supervisor · gunicorn (3 workers)',
+        'No se modifica en este piloto'
+      ],
+      noteX: 260, noteY: 572, noteGap: 14
+    },
+    {
+      x: 980, y: 20, w: 240, h: 170, label: 'EXTERNO', tone: 'externo',
+      sublabel: 'OpenRouter · internet'
+    },
+    {
+      x: 980, y: 210, w: 240, h: 270, label: 'DATOS · BACKEND ENERGY', tone: 'datos-energy',
+      sublabel: 'PostgreSQL energy · 172.31.29.136',
+      notes: [
+        'Base del proyecto energy.',
+        'zeia-ia solo lee vistas ia.'
+      ],
+      noteX: 992, noteY: 276, noteGap: 14
+    },
+    {
+      x: 980, y: 500, w: 240, h: 170, label: 'DOS PROYECTOS', tone: 'nota',
+      sublabel: 'misma EC2 · despliegues separados',
+      notes: [
+        'zeia-ia: este repo (chat).',
+        'energy: backend Django (auth y BD).',
+        'Cada uno tiene su repo, usuario,',
+        'proceso, entorno y despliegue.',
+        'Solo comparten servidor, nginx y ALB.'
+      ],
+      noteX: 992, noteY: 562, noteGap: 15
+    }
   ];
 
   const EDGES = [
-    { from: 'usuario', to: 'frontend', d: 'M 120 130 L 120 170' },
-    { from: 'frontend', to: 'alb', d: 'M 215 225 C 240 225, 240 125, 260 125', label: 'HTTPS', lx: 230, ly: 203 },
-    { from: 'alb', to: 'nginx', d: 'M 355 170 L 355 220', label: 'HTTP :80', lx: 365, ly: 198 },
-    { from: 'nginx', to: 'api', d: 'M 450 275 C 478 275, 478 100, 500 100', label: '/api/cliente/', lx: 468, ly: 250, rot: -90 },
-    { from: 'api', to: 'auth', d: 'M 610 150 L 610 185' },
-    { from: 'auth', to: 'alb', d: 'M 500 225 C 470 225, 470 130, 450 130', label: 'auth', lx: 458, ly: 178, rot: -90, dashed: true },
-    { from: 'nginx', to: 'django', d: 'M 355 330 L 355 560', label: 'resto Django', lx: 365, ly: 470, rot: -90 },
-    { from: 'api', to: 'sesiones', d: 'M 500 120 L 480 120 L 480 335 L 500 335', label: 'sesión', lx: 489, ly: 280, rot: -90 },
-    { from: 'api', to: 'contexto', d: 'M 480 335 L 480 445 L 500 445', label: 'contexto', lx: 489, ly: 402, rot: -90 },
-    { from: 'api', to: 'agente', d: 'M 720 100 L 760 100', label: 'ask()', lx: 740, ly: 90 },
-    { from: 'agente', to: 'openrouter', d: 'M 960 100 L 990 100', label: 'chat', lx: 975, ly: 88 },
-    { from: 'agente', to: 'tools', d: 'M 860 160 L 860 195', label: 'tools', lx: 868, ly: 180 },
-    { from: 'tools', to: 'db', d: 'M 860 285 L 860 320', label: 'SQL', lx: 868, ly: 306 },
-    { from: 'db', to: 'postgres', d: 'M 960 370 L 990 370', label: 'ia_reader', lx: 975, ly: 360 },
-    { from: 'contexto', to: 'db', d: 'M 720 445 C 740 445, 740 370, 760 370', label: 'contexto', lx: 733, ly: 412 },
-    { from: 'api', to: 'charts', d: 'M 720 140 C 745 140, 745 490, 760 490', label: 'charts', lx: 734, ly: 468, rot: -90 },
-    { from: 'sesiones', to: 'sqlite', d: 'M 720 335 C 755 335, 755 545, 990 545', label: 'auditoría', lx: 760, ly: 537, dashed: true }
+    { from: 'usuario', to: 'frontend', d: 'M 120 140 L 120 180' },
+    { from: 'frontend', to: 'alb', d: 'M 215 235 C 240 235, 240 115, 260 115', label: 'HTTPS', lx: 231, ly: 212 },
+    { from: 'alb', to: 'nginx', d: 'M 355 160 L 355 205', label: 'HTTP :80', lx: 365, ly: 186 },
+    { from: 'nginx', to: 'api', d: 'M 450 260 C 478 260, 478 100, 500 100', label: '/api/cliente/', lx: 468, ly: 240, rot: -90 },
+    { from: 'api', to: 'auth', d: 'M 610 170 L 610 205' },
+    { from: 'auth', to: 'alb', d: 'M 500 247 C 470 247, 470 115, 450 115', label: 'auth', lx: 458, ly: 185, rot: -90, dashed: true },
+    { from: 'nginx', to: 'django', d: 'M 405 315 L 405 425', label: 'resto Django', lx: 416, ly: 372, rot: -90 },
+    { from: 'api', to: 'sesiones', d: 'M 500 120 L 487 120 L 487 355 L 500 355', label: 'sesión', lx: 496, ly: 285, rot: -90 },
+    { from: 'api', to: 'contexto', d: 'M 487 355 L 487 465 L 500 465', label: 'contexto', lx: 496, ly: 420, rot: -90 },
+    { from: 'api', to: 'agente', d: 'M 720 120 L 760 120', label: 'ask()', lx: 740, ly: 110 },
+    { from: 'agente', to: 'openrouter', d: 'M 960 120 L 990 120', label: 'chat', lx: 975, ly: 109 },
+    { from: 'agente', to: 'tools', d: 'M 860 180 L 860 215', label: 'tools', lx: 870, ly: 202 },
+    { from: 'tools', to: 'db', d: 'M 860 305 L 860 340', label: 'SQL', lx: 870, ly: 326 },
+    { from: 'db', to: 'postgres', d: 'M 960 390 L 990 390', label: 'ia_reader', lx: 975, ly: 390, rot: -90 },
+    { from: 'contexto', to: 'db', d: 'M 720 465 C 738 465, 738 390, 760 390', label: 'contexto', lx: 734, ly: 445, rot: -90 },
+    { from: 'api', to: 'charts', d: 'M 720 150 C 742 150, 742 510, 760 510', label: 'charts', lx: 751, ly: 335, rot: -90 },
+    { from: 'sesiones', to: 'sqlite', d: 'M 720 355 C 738 355, 738 610, 760 610', label: 'auditoría', lx: 746, ly: 535, rot: -90, dashed: true }
   ];
 
   const FLOW = [
     {
       title: 'Login y token',
-      tags: ['Django', 'Token'],
+      tags: ['tanstack-zeia', 'Token'],
       nodes: ['usuario', 'frontend'],
-      desc: 'El usuario entra al dashboard con su cuenta de Django. El asistente no tiene login propio: reutiliza ese token.',
+      desc: 'El usuario entra al dashboard del proyecto tanstack-zeia (otro repo). El asistente no tiene login propio: reutiliza el token emitido por el backend energy (Django).',
       points: [
         'El dashboard ya tiene el token de Django y lo envía como `Authorization: Token <token>`.',
         "No se usan cookies ni `credentials: 'include'`.",
@@ -1477,13 +1578,13 @@ Content-Type: application/json
     },
     {
       title: 'Carga inicial: GET /me',
-      tags: ['GET', 'Contexto'],
+      tags: ['GET', 'zeia-ia ↔ energy'],
       nodes: ['frontend', 'alb', 'nginx', 'api', 'auth', 'django', 'contexto'],
-      desc: 'Al montar la pantalla, el frontend pide el perfil y las empresas. El backend valida el token contra Django y carga el contexto de la empresa.',
+      desc: 'Al montar la pantalla, el frontend pide /me. nginx enruta /api/cliente/ al proyecto zeia-ia, que valida el token contra el backend energy (Django) y carga el contexto de la empresa.',
       points: [
-        '`auth_cliente` llama `GET https://api.energy.zeia.com.pe/api/v1/user/me/` con timeout de 5 s.',
+        '`auth_cliente` (proyecto `zeia-ia`) llama `GET https://api.energy.zeia.com.pe/api/v1/user/me/` con timeout de 5 s; responde el backend `energy`.',
         'El resultado se cachea 5 min usando sha256 del token.',
-        '`contexto_cliente` consulta sedes, tableros, puntos y ciclos de facturación como `ia_reader`.',
+        '`contexto_cliente` consulta sedes, tableros, puntos y ciclos de facturación de la base `energy` como `ia_reader`.',
         'La respuesta trae usuario, empresas y 4 sugerencias.'
       ]
     },
@@ -1491,22 +1592,23 @@ Content-Type: application/json
       title: 'Pregunta: POST /chat',
       tags: ['POST', '300 s'],
       nodes: ['frontend', 'alb', 'nginx', 'api'],
-      desc: 'El frontend envía la pregunta y, si existe, el session_id. El ALB y nginx mantienen la conexión abierta hasta 300 s.',
+      desc: 'El frontend envía la pregunta y, si existe, el session_id. ALB y nginx mantienen la conexión abierta hasta 300 s y nginx manda /api/cliente/ al servicio FastAPI del proyecto zeia-ia.',
       points: [
         '`message` se valida: no vacío y máximo 2000 caracteres.',
         'El ALB tiene idle timeout de 300 s; nginx usa `proxy_read_timeout 300s`.',
-        'El servicio escucha solo en `127.0.0.1:8010`; nginx es la única entrada.'
+        'El servicio de `zeia-ia` escucha solo en `127.0.0.1:8010`; nginx es la única entrada.'
       ]
     },
     {
       title: 'Sesión y cuota',
       tags: ['10/h', '30 min'],
       nodes: ['api', 'sesiones'],
-      desc: 'Si no hay session_id se crea una sesión con dueño. El límite es 10 preguntas por hora y 2 sesiones por usuario.',
+      desc: 'Si no hay session_id se crea una sesión con dueño dentro del proceso zeia-ia. El límite es 10 preguntas por hora y 2 sesiones por usuario.',
       points: [
         'La sesión pertenece al `user_id` y al conjunto exacto de `enterprise_ids`; si no coincide → 404.',
         'TTL de 30 min por inactividad; al crear la tercera sesión se elimina la más antigua.',
         'Cada sesión tiene un lock: una pregunta a la vez.',
+        'Sesiones y cuota viven en memoria del proceso `zeia-cliente` de `zeia-ia`, no en el backend `energy`.',
         'Cada `/chat` válido consume cuota; 400/401/403/404 no la consumen. Un 502/503 posterior sí puede consumirla.'
       ]
     },
@@ -1514,8 +1616,9 @@ Content-Type: application/json
       title: 'Contexto y prompt',
       tags: ['Prompt', 'Empresa'],
       nodes: ['contexto', 'db', 'postgres', 'agente'],
-      desc: 'Al crear la sesión, el contexto de la empresa se inyecta en el prompt: sedes, tableros, puntos con ids y los últimos ciclos de facturación.',
+      desc: 'Al crear la sesión, zeia-ia arma el contexto de la empresa leyendo las vistas ia de la base del backend energy y lo inyecta en el prompt: sedes, tableros, puntos y últimos ciclos de facturación.',
       points: [
+        'La base `energy` y sus vistas `ia` pertenecen al backend `energy`; `zeia-ia` solo consulta con el rol `ia_reader`.',
         'El inventario se limita a 300 puntos y se agrupa por empresa → sede → tablero → punto.',
         'Los ciclos de `enterprises_billingcycle` evitan escanear un mes completo de `readings_reading`.',
         'El prompt de cliente elimina PDFs, otras empresas y nombres internos; añade la fecha de hoy en Lima.'
@@ -1549,7 +1652,7 @@ Content-Type: application/json
       title: 'SQL seguro',
       tags: ['ia_reader', '45 s'],
       nodes: ['tools', 'db', 'postgres'],
-      desc: 'La consulta se valida, se ejecuta como ia_reader y las vistas solo devuelven filas de la empresa de la sesión.',
+      desc: 'zeia-ia valida la consulta, la ejecuta como ia_reader contra la base del backend energy y las vistas solo devuelven filas de la empresa de la sesión.',
       points: [
         'Validación de solo lectura (`SELECT`/`WITH`/`EXPLAIN`; el validador base también acepta `SHOW`/`VALUES`/`TABLE`); se bloquean `set_config`, `pg_*`, `public.`, `information_schema`, `dblink`.',
         "`SET LOCAL ia.enterprise_ids = '<ids>'` fija la empresa solo para esa transacción.",
@@ -1561,7 +1664,7 @@ Content-Type: application/json
       title: 'Cierre, gráficos y fallback',
       tags: ['1 gráfico', 'fallback'],
       nodes: ['agente', 'charts', 'api'],
-      desc: 'El backend sanea y deduplica los gráficos. Si el modelo no cierra, responde con los datos ya consultados.',
+      desc: 'El backend del proyecto zeia-ia sanea y deduplica los gráficos. Si el modelo no cierra, responde con los datos ya consultados.',
       points: [
         '`sanitize_charts()` normaliza números y descarta gráficos inválidos.',
         'La llamada final usa `tool_choice="none"` para que el modelo no siga llamando tools.',
@@ -1571,11 +1674,12 @@ Content-Type: application/json
     },
     {
       title: 'Auditoría y respuesta',
-      tags: ['SQLite', '200'],
+      tags: ['SQLite local', '200'],
       nodes: ['sesiones', 'sqlite', 'api', 'frontend'],
-      desc: 'Se registra la pregunta y la respuesta vuelve al frontend para renderizar Markdown y gráficos.',
+      desc: 'zeia-ia registra la auditoría en su SQLite local y devuelve la respuesta al frontend tanstack-zeia para renderizar Markdown y gráficos.',
       points: [
         'La auditoría guarda usuario, empresas, sesión, pregunta, SQL, tokens, duración y error.',
+        'Vive en `/opt/zeia-cliente/app/data/cliente_chat.sqlite`, dentro del despliegue de `zeia-ia`.',
         'La API devuelve `{ session_id, answer, charts, error }`.',
         'El frontend renderiza Markdown saneado y los gráficos; guarda el `session_id` en el estado de la pantalla.',
         'No se muestra SQL, tokens ni errores internos.'
@@ -1620,10 +1724,17 @@ Content-Type: application/json
   }
 
   function renderLanes() {
-    $('#lanes').innerHTML = LANES.map(lane => `
-      <rect class="lane" x="${lane.x}" y="${lane.y}" width="${lane.w}" height="${lane.h}" rx="16"></rect>
-      <text class="lane-label" x="${lane.x + 12}" y="${lane.y + 19}">${esc(lane.label)}</text>
-    `).join('');
+    $('#lanes').innerHTML = LANES.map(lane => {
+      const cls = 'lane' + (lane.tone ? ` zone-${lane.tone}` : '');
+      const sub = lane.sublabel
+        ? `<text class="lane-sub" x="${lane.x + 12}" y="${lane.y + 34}">${esc(lane.sublabel)}</text>`
+        : '';
+      const notes = (lane.notes || []).map((line, i) =>
+        `<text class="lane-note" x="${lane.noteX != null ? lane.noteX : lane.x + 12}" y="${(lane.noteY || 0) + i * (lane.noteGap || 14)}">${esc(line)}</text>`
+      ).join('');
+      return `<rect class="${cls}" x="${lane.x}" y="${lane.y}" width="${lane.w}" height="${lane.h}" rx="16"></rect>
+        <text class="lane-label" x="${lane.x + 12}" y="${lane.y + 19}">${esc(lane.label)}</text>${sub}${notes}`;
+    }).join('');
   }
 
   function renderEdges() {
